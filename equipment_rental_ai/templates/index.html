@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Powered Multi-Equipment Rental & Booking Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head><body>
+<header>
+  <h1>🛒 AI-Powered Equipment Rental Assistant</h1>
+  <nav><button class="tab active" data-tab="chat">🤖 AI Chat</button><button class="tab" data-tab="manual">🖱️ Manual Booking</button></nav>
+</header>
+<main>
+  <section id="chat" class="panel active">
+    <div id="log"></div>
+    <div id="chips"></div>
+    <div class="row"><input id="msg" placeholder="e.g. I need a Canon camera from Sep 28 to Oct 2 under ₹2000/day" autocomplete="off"><button id="send">Send</button></div>
+  </section>
+  <section id="manual" class="panel"><div id="wiz"></div></section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

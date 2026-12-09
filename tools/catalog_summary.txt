@@ -1,0 +1,64 @@
+Total equipment: 62
+
+LAP-001  | laptop       | Dell XPS 15                                   | https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80
+LAP-002  | laptop       | MacBook Pro 14 M3                             | https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80
+LAP-003  | laptop       | MacBook Air M2                                | https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=800&q=80
+LAP-004  | laptop       | Lenovo ThinkPad E14                           | https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80
+LAP-005  | laptop       | HP Pavilion 15                                | https://images.unsplash.com/photo-1544731612-de292439cc67?auto=format&fit=crop&w=800&q=80
+LAP-006  | laptop       | ASUS ROG Strix G16                            | https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=800&q=80
+LAP-007  | laptop       | Acer Aspire 5                                 | https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80
+PHN-001  | smartphone   | iPhone 15 Pro                                 | https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80
+PHN-002  | smartphone   | Samsung Galaxy S24 Ultra                      | https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=800&q=80
+PHN-003  | smartphone   | Google Pixel 8                                | https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80
+PHN-004  | smartphone   | OnePlus 12                                    | https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=800&q=80
+PHN-005  | smartphone   | Redmi Note 13 Pro                             | https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80
+HPH-001  | headphones   | Sony WH-1000XM5                               | https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80
+HPH-002  | headphones   | Bose QuietComfort 45                          | https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80
+HPH-003  | headphones   | Apple AirPods Max                             | https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=800&q=80
+HPH-004  | headphones   | JBL Tune 760NC                                | https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=800&q=80
+HPH-005  | headphones   | boAt Rockerz 450                              | https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=800&q=80
+CAM-001  | camera       | Canon EOS 1500D                               | https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80
+CAM-002  | camera       | Canon EOS 200D II                             | https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80
+CAM-003  | camera       | Canon EOS R6                                  | https://images.unsplash.com/photo-1512790182412-b19e6d62bc39?auto=format&fit=crop&w=800&q=80
+CAM-004  | camera       | Canon PowerShot G7 X Mark III                 | https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80
+CAM-005  | camera       | Sony Alpha A7 III                             | https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?auto=format&fit=crop&w=800&q=80
+CAM-006  | camera       | Nikon D5600                                   | https://images.unsplash.com/photo-1495707902641-75cac588d2e9?auto=format&fit=crop&w=800&q=80
+CAM-007  | camera       | GoPro HERO12 Black                            | https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=800&q=80
+GAM-001  | gaming       | Sony PlayStation 5                            | https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80
+GAM-002  | gaming       | Xbox Series X                                 | https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=800&q=80
+GAM-003  | gaming       | Nintendo Switch OLED                          | https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=800&q=80
+GAM-004  | gaming       | Meta Quest 3                                  | https://images.unsplash.com/photo-1622979135225-d2ba269bc1df?auto=format&fit=crop&w=800&q=80
+GAM-005  | gaming       | Steam Deck OLED                               | https://images.unsplash.com/photo-1612287233215-68045610b784?auto=format&fit=crop&w=800&q=80
+PRJ-001  | projector    | Epson EB-X49                                  | https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80
+PRJ-002  | projector    | BenQ MW535                                    | https://images.unsplash.com/photo-1461151304267-38535e780c79?auto=format&fit=crop&w=800&q=80
+PRJ-003  | projector    | Sony VPL-EX455                                | https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80
+PRJ-004  | projector    | Xiaomi Smart Projector 2                      | https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=800&q=80
+PRJ-005  | projector    | Portronics Beem 440                           | https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80
+AUD-001  | audio        | JBL PartyBox 110                              | https://images.unsplash.com/photo-1543512214-318c7553f230?auto=format&fit=crop&w=800&q=80
+AUD-002  | audio        | Bose SoundLink Revolve+ II                    | https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80
+AUD-003  | audio        | Sony SRS-XB43                                 | https://images.unsplash.com/photo-1558089687-f282ffcbc126?auto=format&fit=crop&w=800&q=80
+AUD-004  | audio        | Shure SM58                                    | https://images.unsplash.com/photo-1520523839898-50712825e3a7?auto=format&fit=crop&w=800&q=80
+AUD-005  | audio        | Rode Wireless GO II                           | https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80
+AUD-006  | audio        | Blue Yeti USB Mic                             | https://images.unsplash.com/photo-1583795128727-6ec3642408f8?auto=format&fit=crop&w=800&q=80
+CAM-008  | camera       | DJI Mini 4 Pro Drone (4K/60fps HDR)           | https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80
+CAM-009  | camera       | DJI Mavic 3 Pro Cine Drone (Triple Camera)    | https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=800&q=80
+CAM-010  | camera       | Sony FX3 Cinema Line Full-Frame Camera        | https://images.unsplash.com/photo-1589872715822-4933a38b5569?auto=format&fit=crop&w=800&q=80
+CAM-011  | camera       | Sony Alpha A7 IV Mirrorless Camera            | https://images.unsplash.com/photo-1607462109225-6b64ae2dd3cb?auto=format&fit=crop&w=800&q=80
+CAM-012  | camera       | Canon EOS R5 Mirrorless Camera (8K RAW)       | https://images.unsplash.com/photo-1564466809058-bf4114d55352?auto=format&fit=crop&w=800&q=80
+CAM-013  | camera       | Insta360 X4 8K 360-Degree Action Camera       | https://images.unsplash.com/photo-1516724562728-afc824a36e84?auto=format&fit=crop&w=800&q=80
+CAM-014  | camera       | DJI RS 3 Pro 3-Axis Camera Gimbal Stabilizer  | https://images.unsplash.com/photo-1588702547919-26089e690ecc?auto=format&fit=crop&w=800&q=80
+LAP-008  | laptop       | MacBook Pro 16 M3 Max (64GB RAM, 1TB SSD)     | https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80
+LAP-009  | laptop       | ASUS ROG Zephyrus G16 OLED (RTX 4080)         | https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=800&q=80
+LAP-010  | laptop       | Lenovo ThinkPad X1 Carbon Gen 11              | https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=800&q=80
+PHN-006  | smartphone   | iPhone 15 Pro Max 256GB (Natural Titanium)    | https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=800&q=80
+PHN-007  | smartphone   | Apple iPad Pro 12.9 M2 (Wi-Fi + 5G)           | https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=80
+GAM-006  | gaming       | Apple Vision Pro Spatial Computing Headset    | https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=800&q=80
+GAM-007  | gaming       | Sony PlayStation VR2 (PSVR2 Headset and Controllers) | https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=800&q=80
+GAM-008  | gaming       | ASUS ROG Ally Z1 Extreme Handheld Gaming PC   | https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80
+AUD-007  | audio        | Rode Wireless PRO Dual Wireless Lavalier Mic System | https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80
+AUD-008  | audio        | DJI Mic 2 Wireless Microphone System (Dual Mic) | https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=800&q=80
+AUD-009  | audio        | Shure SM7B Cardioid Dynamic Vocal Microphone  | https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80
+AUD-010  | audio        | Godox SL-60W 5600K Studio Video Continuous Light | https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=80
+PRJ-006  | projector    | BenQ TK700STi 4K HDR Short Throw Gaming Projector | https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80
+PRJ-007  | projector    | XGIMI Horizon Ultra 4K Projector (Dolby Vision) | https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80
+HPH-006  | headphones   | Bose QuietComfort Ultra Wireless Headphones   | https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80

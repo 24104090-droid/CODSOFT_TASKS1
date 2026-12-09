@@ -1,0 +1,1357 @@
+[
+  {
+    "id": "LAP-001",
+    "category": "laptop",
+    "brand": "Dell",
+    "name": "Dell XPS 15",
+    "price_per_day": 1800,
+    "stock": 3,
+    "rating": 4.7,
+    "tags": [
+      "coding",
+      "editing",
+      "office",
+      "travel"
+    ],
+    "specs": {
+      "CPU": "Intel Core i7-13700H",
+      "RAM": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "15.6\" OLED"
+    },
+    "image": "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "LAP-002",
+    "category": "laptop",
+    "brand": "Apple",
+    "name": "MacBook Pro 14 M3",
+    "price_per_day": 2500,
+    "stock": 2,
+    "rating": 4.9,
+    "tags": [
+      "coding",
+      "editing",
+      "video",
+      "travel"
+    ],
+    "specs": {
+      "CPU": "Apple M3 Pro",
+      "RAM": "18 GB",
+      "Storage": "512 GB SSD",
+      "Display": "14.2\" Liquid Retina XDR"
+    },
+    "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "LAP-003",
+    "category": "laptop",
+    "brand": "Apple",
+    "name": "MacBook Air M2",
+    "price_per_day": 1500,
+    "stock": 3,
+    "rating": 4.8,
+    "tags": [
+      "coding",
+      "student",
+      "travel",
+      "office"
+    ],
+    "specs": {
+      "CPU": "Apple M2",
+      "RAM": "8 GB",
+      "Storage": "256 GB SSD",
+      "Display": "13.6\" Liquid Retina"
+    },
+    "image": "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "LAP-004",
+    "category": "laptop",
+    "brand": "Lenovo",
+    "name": "Lenovo ThinkPad E14",
+    "price_per_day": 1400,
+    "stock": 4,
+    "rating": 4.4,
+    "tags": [
+      "coding",
+      "office",
+      "student"
+    ],
+    "specs": {
+      "CPU": "Intel Core i5-1335U",
+      "RAM": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "14\" FHD"
+    },
+    "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "LAP-005",
+    "category": "laptop",
+    "brand": "HP",
+    "name": "HP Pavilion 15",
+    "price_per_day": 1200,
+    "stock": 5,
+    "rating": 4.2,
+    "tags": [
+      "office",
+      "student",
+      "presentation"
+    ],
+    "specs": {
+      "CPU": "Intel Core i5-1235U",
+      "RAM": "8 GB",
+      "Storage": "512 GB SSD",
+      "Display": "15.6\" FHD"
+    },
+    "image": "https://images.unsplash.com/photo-1544731612-de292439cc67?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "LAP-006",
+    "category": "laptop",
+    "brand": "ASUS",
+    "name": "ASUS ROG Strix G16",
+    "price_per_day": 2200,
+    "stock": 2,
+    "rating": 4.6,
+    "tags": [
+      "gaming",
+      "editing",
+      "coding"
+    ],
+    "specs": {
+      "CPU": "Intel Core i9-13980HX",
+      "RAM": "16 GB",
+      "Storage": "1 TB SSD",
+      "Display": "16\" 165Hz, RTX 4060"
+    },
+    "image": "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "LAP-007",
+    "category": "laptop",
+    "brand": "Acer",
+    "name": "Acer Aspire 5",
+    "price_per_day": 1100,
+    "stock": 6,
+    "rating": 4.0,
+    "tags": [
+      "student",
+      "office"
+    ],
+    "specs": {
+      "CPU": "AMD Ryzen 5 5500U",
+      "RAM": "8 GB",
+      "Storage": "512 GB SSD",
+      "Display": "15.6\" FHD"
+    },
+    "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "PHN-001",
+    "category": "smartphone",
+    "brand": "Apple",
+    "name": "iPhone 15 Pro",
+    "price_per_day": 1200,
+    "stock": 3,
+    "rating": 4.8,
+    "tags": [
+      "photography",
+      "video",
+      "vlog",
+      "travel"
+    ],
+    "specs": {
+      "Chipset": "A17 Pro",
+      "RAM / Storage": "8 GB / 256 GB",
+      "Camera": "48 MP main",
+      "Battery": "3274 mAh"
+    },
+    "image": "/equipment/PHN-001.jpg"
+  },
+  {
+    "id": "PHN-002",
+    "category": "smartphone",
+    "brand": "Samsung",
+    "name": "Samsung Galaxy S24 Ultra",
+    "price_per_day": 1300,
+    "stock": 3,
+    "rating": 4.8,
+    "tags": [
+      "photography",
+      "video",
+      "vlog",
+      "travel"
+    ],
+    "specs": {
+      "Chipset": "Snapdragon 8 Gen 3",
+      "RAM / Storage": "12 GB / 256 GB",
+      "Camera": "200 MP main",
+      "Battery": "5000 mAh"
+    },
+    "image": "/equipment/PHN-002.jpg"
+  },
+  {
+    "id": "PHN-003",
+    "category": "smartphone",
+    "brand": "Google",
+    "name": "Google Pixel 8",
+    "price_per_day": 1300,
+    "stock": 3,
+    "rating": 4.5,
+    "tags": [
+      "photography",
+      "travel"
+    ],
+    "specs": {
+      "Chipset": "Tensor G3",
+      "RAM / Storage": "8 GB / 128 GB",
+      "Camera": "50 MP main",
+      "Battery": "4575 mAh"
+    },
+    "image": "/equipment/PHN-003.jpg"
+  },
+  {
+    "id": "PHN-004",
+    "category": "smartphone",
+    "brand": "OnePlus",
+    "name": "OnePlus 12",
+    "price_per_day": 1250,
+    "stock": 4,
+    "rating": 4.5,
+    "tags": [
+      "gaming",
+      "travel",
+      "video"
+    ],
+    "specs": {
+      "Chipset": "Snapdragon 8 Gen 3",
+      "RAM / Storage": "12 GB / 256 GB",
+      "Camera": "50 MP triple",
+      "Battery": "5400 mAh"
+    },
+    "image": "/equipment/PHN-004.jpg"
+  },
+  {
+    "id": "PHN-005",
+    "category": "smartphone",
+    "brand": "Xiaomi",
+    "name": "Redmi Note 13 Pro",
+    "price_per_day": 1050,
+    "stock": 6,
+    "rating": 4.2,
+    "tags": [
+      "student",
+      "travel",
+      "office"
+    ],
+    "specs": {
+      "Chipset": "Snapdragon 7s Gen 2",
+      "RAM / Storage": "8 GB / 256 GB",
+      "Camera": "200 MP main",
+      "Battery": "5100 mAh"
+    },
+    "image": "/equipment/PHN-005.jpg"
+  },
+  {
+    "id": "HPH-001",
+    "category": "headphones",
+    "brand": "Sony",
+    "name": "Sony WH-1000XM5",
+    "price_per_day": 1200,
+    "stock": 4,
+    "rating": 4.8,
+    "tags": [
+      "travel",
+      "music",
+      "calls",
+      "office"
+    ],
+    "specs": {
+      "Type": "Over-ear",
+      "Battery": "30 h",
+      "Noise cancelling": "Active noise cancelling",
+      "Connectivity": "Bluetooth 5.2"
+    },
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "HPH-002",
+    "category": "headphones",
+    "brand": "Bose",
+    "name": "Bose QuietComfort 45",
+    "price_per_day": 1150,
+    "stock": 3,
+    "rating": 4.6,
+    "tags": [
+      "travel",
+      "music",
+      "calls"
+    ],
+    "specs": {
+      "Type": "Over-ear",
+      "Battery": "24 h",
+      "Noise cancelling": "Active noise cancelling",
+      "Connectivity": "Bluetooth 5.1"
+    },
+    "image": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "HPH-003",
+    "category": "headphones",
+    "brand": "Apple",
+    "name": "Apple AirPods Max",
+    "price_per_day": 1500,
+    "stock": 2,
+    "rating": 4.6,
+    "tags": [
+      "music",
+      "calls",
+      "travel"
+    ],
+    "specs": {
+      "Type": "Over-ear",
+      "Battery": "20 h",
+      "Noise cancelling": "Active noise cancelling",
+      "Connectivity": "Bluetooth 5.0"
+    },
+    "image": "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "HPH-004",
+    "category": "headphones",
+    "brand": "JBL",
+    "name": "JBL Tune 760NC",
+    "price_per_day": 1000,
+    "stock": 5,
+    "rating": 4.2,
+    "tags": [
+      "music",
+      "student",
+      "travel"
+    ],
+    "specs": {
+      "Type": "Over-ear",
+      "Battery": "50 h",
+      "Noise cancelling": "Active noise cancelling",
+      "Connectivity": "Bluetooth 5.0"
+    },
+    "image": "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "HPH-005",
+    "category": "headphones",
+    "brand": "boAt",
+    "name": "boAt Rockerz 450",
+    "price_per_day": 1000,
+    "stock": 8,
+    "rating": 4.0,
+    "tags": [
+      "music",
+      "gaming",
+      "student"
+    ],
+    "specs": {
+      "Type": "Over-ear",
+      "Battery": "15 h",
+      "Noise cancelling": "No",
+      "Connectivity": "Bluetooth 5.0"
+    },
+    "image": "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "CAM-001",
+    "category": "camera",
+    "brand": "Canon",
+    "name": "Canon EOS 1500D",
+    "price_per_day": 1000,
+    "stock": 3,
+    "rating": 4.1,
+    "tags": [
+      "photography",
+      "student"
+    ],
+    "specs": {
+      "Sensor": "APS-C CMOS (DSLR)",
+      "Resolution": "24.1 MP",
+      "Video": "1080p / 30 fps",
+      "Lens": "18-55 mm kit"
+    },
+    "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "CAM-002",
+    "category": "camera",
+    "brand": "Canon",
+    "name": "Canon EOS 200D II",
+    "price_per_day": 1500,
+    "stock": 2,
+    "rating": 4.4,
+    "tags": [
+      "photography",
+      "vlog",
+      "video"
+    ],
+    "specs": {
+      "Sensor": "APS-C CMOS (DSLR)",
+      "Resolution": "24.1 MP",
+      "Video": "4K / 24 fps",
+      "Lens": "18-55 mm kit"
+    },
+    "image": "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "CAM-003",
+    "category": "camera",
+    "brand": "Canon",
+    "name": "Canon EOS R6",
+    "price_per_day": 3000,
+    "stock": 2,
+    "rating": 4.9,
+    "tags": [
+      "photography",
+      "video",
+      "events"
+    ],
+    "specs": {
+      "Sensor": "Full-frame CMOS (mirrorless)",
+      "Resolution": "20.1 MP",
+      "Video": "4K / 60 fps",
+      "Lens": "24-105 mm f/4"
+    },
+    "image": "https://images.unsplash.com/photo-1512790182412-b19e6d62bc39?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "CAM-004",
+    "category": "camera",
+    "brand": "Canon",
+    "name": "Canon PowerShot G7 X Mark III",
+    "price_per_day": 1200,
+    "stock": 3,
+    "rating": 4.5,
+    "tags": [
+      "vlog",
+      "travel",
+      "video"
+    ],
+    "specs": {
+      "Sensor": "1-inch CMOS (compact)",
+      "Resolution": "20.1 MP",
+      "Video": "4K / 30 fps",
+      "Lens": "24-100 mm f/1.8-2.8"
+    },
+    "image": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "CAM-005",
+    "category": "camera",
+    "brand": "Sony",
+    "name": "Sony Alpha A7 III",
+    "price_per_day": 2800,
+    "stock": 2,
+    "rating": 4.8,
+    "tags": [
+      "photography",
+      "video",
+      "events"
+    ],
+    "specs": {
+      "Sensor": "Full-frame CMOS (mirrorless)",
+      "Resolution": "24.2 MP",
+      "Video": "4K / 30 fps",
+      "Lens": "28-70 mm kit"
+    },
+    "image": "https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "CAM-006",
+    "category": "camera",
+    "brand": "Nikon",
+    "name": "Nikon D5600",
+    "price_per_day": 1400,
+    "stock": 3,
+    "rating": 4.3,
+    "tags": [
+      "photography",
+      "travel"
+    ],
+    "specs": {
+      "Sensor": "APS-C CMOS (DSLR)",
+      "Resolution": "24.2 MP",
+      "Video": "1080p / 60 fps",
+      "Lens": "18-55 mm kit"
+    },
+    "image": "https://images.unsplash.com/photo-1495707902641-75cac588d2e9?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "CAM-007",
+    "category": "camera",
+    "brand": "GoPro",
+    "name": "GoPro HERO12 Black",
+    "price_per_day": 1300,
+    "stock": 5,
+    "rating": 4.6,
+    "tags": [
+      "travel",
+      "video",
+      "vlog"
+    ],
+    "specs": {
+      "Sensor": "1/1.9-inch CMOS (action)",
+      "Resolution": "27 MP",
+      "Video": "5.3K / 60 fps",
+      "Lens": "Wide fixed lens"
+    },
+    "image": "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "GAM-001",
+    "category": "gaming",
+    "brand": "Sony",
+    "name": "Sony PlayStation 5",
+    "price_per_day": 1200,
+    "stock": 3,
+    "rating": 4.8,
+    "tags": [
+      "gaming",
+      "party"
+    ],
+    "specs": {
+      "Type": "Home console",
+      "Storage": "825 GB SSD",
+      "Resolution": "4K / 120 Hz",
+      "Controllers": "2 x DualSense"
+    },
+    "image": "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "GAM-002",
+    "category": "gaming",
+    "brand": "Microsoft",
+    "name": "Xbox Series X",
+    "price_per_day": 1100,
+    "stock": 3,
+    "rating": 4.7,
+    "tags": [
+      "gaming",
+      "party"
+    ],
+    "specs": {
+      "Type": "Home console",
+      "Storage": "1 TB SSD",
+      "Resolution": "4K / 120 Hz",
+      "Controllers": "2 x Xbox wireless"
+    },
+    "image": "https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "GAM-003",
+    "category": "gaming",
+    "brand": "Nintendo",
+    "name": "Nintendo Switch OLED",
+    "price_per_day": 1250,
+    "stock": 4,
+    "rating": 4.6,
+    "tags": [
+      "gaming",
+      "travel",
+      "party"
+    ],
+    "specs": {
+      "Type": "Hybrid console",
+      "Storage": "64 GB",
+      "Resolution": "1080p TV / 720p handheld",
+      "Controllers": "2 x Joy-Con"
+    },
+    "image": "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "GAM-004",
+    "category": "gaming",
+    "brand": "Meta",
+    "name": "Meta Quest 3",
+    "price_per_day": 1500,
+    "stock": 2,
+    "rating": 4.5,
+    "tags": [
+      "gaming",
+      "movie"
+    ],
+    "specs": {
+      "Type": "VR headset",
+      "Storage": "128 GB",
+      "Resolution": "2064x2208 per eye",
+      "Controllers": "2 x Touch Plus"
+    },
+    "image": "https://images.unsplash.com/photo-1622979135225-d2ba269bc1df?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "GAM-005",
+    "category": "gaming",
+    "brand": "Valve",
+    "name": "Steam Deck OLED",
+    "price_per_day": 1600,
+    "stock": 3,
+    "rating": 4.5,
+    "tags": [
+      "gaming",
+      "travel"
+    ],
+    "specs": {
+      "Type": "Handheld PC",
+      "Storage": "512 GB",
+      "Resolution": "1280x800 HDR OLED",
+      "Controllers": "Built-in controls"
+    },
+    "image": "https://images.unsplash.com/photo-1612287233215-68045610b784?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "PRJ-001",
+    "category": "projector",
+    "brand": "Epson",
+    "name": "Epson EB-X49",
+    "price_per_day": 1500,
+    "stock": 3,
+    "rating": 4.5,
+    "tags": [
+      "presentation",
+      "office"
+    ],
+    "specs": {
+      "Brightness": "3600 lumens",
+      "Resolution": "1024x768 XGA",
+      "Connectivity": "HDMI, USB, WiFi",
+      "Throw / Size": "Up to 300\""
+    },
+    "image": "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "PRJ-002",
+    "category": "projector",
+    "brand": "BenQ",
+    "name": "BenQ MW535",
+    "price_per_day": 1300,
+    "stock": 3,
+    "rating": 4.4,
+    "tags": [
+      "presentation",
+      "student"
+    ],
+    "specs": {
+      "Brightness": "3600 lumens",
+      "Resolution": "1280x800 WXGA",
+      "Connectivity": "HDMI, VGA, USB",
+      "Throw / Size": "Up to 300\""
+    },
+    "image": "https://images.unsplash.com/photo-1461151304267-38535e780c79?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "PRJ-003",
+    "category": "projector",
+    "brand": "Sony",
+    "name": "Sony VPL-EX455",
+    "price_per_day": 2500,
+    "stock": 1,
+    "rating": 4.6,
+    "tags": [
+      "presentation",
+      "events"
+    ],
+    "specs": {
+      "Brightness": "3600 lumens",
+      "Resolution": "1024x768 XGA",
+      "Connectivity": "HDMI, VGA, LAN",
+      "Throw / Size": "Up to 300\""
+    },
+    "image": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "PRJ-004",
+    "category": "projector",
+    "brand": "Xiaomi",
+    "name": "Xiaomi Smart Projector 2",
+    "price_per_day": 1300,
+    "stock": 4,
+    "rating": 4.3,
+    "tags": [
+      "movie",
+      "party",
+      "travel"
+    ],
+    "specs": {
+      "Brightness": "500 ANSI lumens",
+      "Resolution": "1080p FHD",
+      "Connectivity": "WiFi, HDMI, Bluetooth",
+      "Throw / Size": "Up to 120\""
+    },
+    "image": "https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "PRJ-005",
+    "category": "projector",
+    "brand": "Portronics",
+    "name": "Portronics Beem 440",
+    "price_per_day": 1000,
+    "stock": 5,
+    "rating": 3.9,
+    "tags": [
+      "movie",
+      "travel",
+      "student"
+    ],
+    "specs": {
+      "Brightness": "200 lumens",
+      "Resolution": "1080p supported",
+      "Connectivity": "HDMI, USB, WiFi",
+      "Throw / Size": "Up to 100\""
+    },
+    "image": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "AUD-001",
+    "category": "audio",
+    "brand": "JBL",
+    "name": "JBL PartyBox 110",
+    "price_per_day": 1200,
+    "stock": 3,
+    "rating": 4.5,
+    "tags": [
+      "party",
+      "events",
+      "music"
+    ],
+    "specs": {
+      "Type": "Party speaker",
+      "Output": "160 W",
+      "Connectivity": "Bluetooth, AUX, mic in",
+      "Battery": "12 h"
+    },
+    "image": "https://images.unsplash.com/photo-1543512214-318c7553f230?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "AUD-002",
+    "category": "audio",
+    "brand": "Bose",
+    "name": "Bose SoundLink Revolve+ II",
+    "price_per_day": 1100,
+    "stock": 3,
+    "rating": 4.5,
+    "tags": [
+      "music",
+      "travel",
+      "party"
+    ],
+    "specs": {
+      "Type": "Portable speaker",
+      "Output": "360-degree sound",
+      "Connectivity": "Bluetooth, AUX",
+      "Battery": "17 h"
+    },
+    "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "AUD-003",
+    "category": "audio",
+    "brand": "Sony",
+    "name": "Sony SRS-XB43",
+    "price_per_day": 1100,
+    "stock": 4,
+    "rating": 4.4,
+    "tags": [
+      "party",
+      "music"
+    ],
+    "specs": {
+      "Type": "Portable speaker",
+      "Output": "Extra Bass",
+      "Connectivity": "Bluetooth, AUX",
+      "Battery": "24 h"
+    },
+    "image": "https://images.unsplash.com/photo-1558089687-f282ffcbc126?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "AUD-004",
+    "category": "audio",
+    "brand": "Shure",
+    "name": "Shure SM58",
+    "price_per_day": 1000,
+    "stock": 6,
+    "rating": 4.8,
+    "tags": [
+      "events",
+      "podcast",
+      "music"
+    ],
+    "specs": {
+      "Type": "Dynamic microphone",
+      "Output": "Cardioid",
+      "Connectivity": "XLR (wired)",
+      "Battery": "N/A"
+    },
+    "image": "https://images.unsplash.com/photo-1520523839898-50712825e3a7?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "AUD-005",
+    "category": "audio",
+    "brand": "Rode",
+    "name": "Rode Wireless GO II",
+    "price_per_day": 1200,
+    "stock": 4,
+    "rating": 4.7,
+    "tags": [
+      "video",
+      "vlog",
+      "podcast"
+    ],
+    "specs": {
+      "Type": "Wireless microphone",
+      "Output": "Dual channel",
+      "Connectivity": "2.4 GHz digital",
+      "Battery": "7 h"
+    },
+    "image": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "AUD-006",
+    "category": "audio",
+    "brand": "Blue",
+    "name": "Blue Yeti USB Mic",
+    "price_per_day": 1100,
+    "stock": 5,
+    "rating": 4.5,
+    "tags": [
+      "podcast",
+      "calls"
+    ],
+    "specs": {
+      "Type": "USB microphone",
+      "Output": "Multi-pattern",
+      "Connectivity": "USB",
+      "Battery": "N/A"
+    },
+    "image": "https://images.unsplash.com/photo-1583795128727-6ec3642408f8?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "CAM-008",
+    "category": "camera",
+    "brand": "DJI",
+    "name": "DJI Mini 4 Pro Drone (4K/60fps HDR)",
+    "price_per_day": 1900,
+    "stock": 3,
+    "rating": 4.9,
+    "tags": [
+      "drone",
+      "aerial",
+      "travel",
+      "vlog",
+      "wedding",
+      "video",
+      "4k"
+    ],
+    "specs": {
+      "Sensor": "1/1.3-inch CMOS",
+      "Video": "4K/60fps HDR and True Vertical",
+      "Range": "20 km FHD Video Transmission",
+      "Weight": "Under 249g (No DGCA permit required)"
+    },
+    "image": "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "CAM-009",
+    "category": "camera",
+    "brand": "DJI",
+    "name": "DJI Mavic 3 Pro Cine Drone (Triple Camera)",
+    "price_per_day": 4500,
+    "stock": 2,
+    "rating": 5.0,
+    "tags": [
+      "drone",
+      "cinema",
+      "video",
+      "filming",
+      "wedding",
+      "aerial",
+      "4k",
+      "apple prores"
+    ],
+    "specs": {
+      "Hasselblad Camera": "4/3 CMOS 5.1K Apple ProRes",
+      "Tele Cameras": "70mm and 166mm Optical Zoom",
+      "Flight Time": "43 Minutes",
+      "Storage": "1TB Built-in SSD"
+    },
+    "image": "https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "CAM-010",
+    "category": "camera",
+    "brand": "Sony",
+    "name": "Sony FX3 Cinema Line Full-Frame Camera",
+    "price_per_day": 3800,
+    "stock": 2,
+    "rating": 4.9,
+    "tags": [
+      "cinema",
+      "filming",
+      "wedding",
+      "video",
+      "editing",
+      "4k",
+      "full frame"
+    ],
+    "specs": {
+      "Sensor": "12.1 MP Full-Frame Exmor R CMOS",
+      "Video": "4K 120p 10-Bit 4:2:2 All-Intra",
+      "Audio": "Top Handle with Dual XLR Inputs",
+      "Cooling": "Built-in Active Fan for Uninterrupted Shoot"
+    },
+    "image": "https://images.unsplash.com/photo-1589872715822-4933a38b5569?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "CAM-011",
+    "category": "camera",
+    "brand": "Sony",
+    "name": "Sony Alpha A7 IV Mirrorless Camera",
+    "price_per_day": 2400,
+    "stock": 3,
+    "rating": 4.8,
+    "tags": [
+      "photography",
+      "wedding",
+      "shoot",
+      "video",
+      "portrait",
+      "4k",
+      "full frame",
+      "mirrorless"
+    ],
+    "specs": {
+      "Sensor": "33 MP Full-Frame Exmor R CMOS",
+      "Autofocus": "Real-time Eye AF (Human, Animal, Bird)",
+      "Video": "4K 60p 10-Bit 4:2:2",
+      "Stabilization": "5-Axis In-Body Stabilization"
+    },
+    "image": "https://images.unsplash.com/photo-1607462109225-6b64ae2dd3cb?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "CAM-012",
+    "category": "camera",
+    "brand": "Canon",
+    "name": "Canon EOS R5 Mirrorless Camera (8K RAW)",
+    "price_per_day": 3500,
+    "stock": 2,
+    "rating": 4.9,
+    "tags": [
+      "wedding",
+      "filming",
+      "photography",
+      "shoot",
+      "8k",
+      "4k",
+      "full frame"
+    ],
+    "specs": {
+      "Sensor": "45 MP Full-Frame CMOS",
+      "Video": "8K RAW Internal and 4K 120p",
+      "Burst": "Up to 20 fps Electronic Shutter",
+      "Stabilization": "Up to 8 Stops Coordinated IS"
+    },
+    "image": "https://images.unsplash.com/photo-1564466809058-bf4114d55352?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "CAM-013",
+    "category": "camera",
+    "brand": "Insta360",
+    "name": "Insta360 X4 8K 360-Degree Action Camera",
+    "price_per_day": 1100,
+    "stock": 4,
+    "rating": 4.7,
+    "tags": [
+      "action",
+      "travel",
+      "vlog",
+      "sports",
+      "bike",
+      "360",
+      "8k"
+    ],
+    "specs": {
+      "Resolution": "8K 30fps 360-Degree Video",
+      "Single Lens Mode": "4K 60fps Ultra-Wide",
+      "Waterproof": "10m (33ft) Without Housing",
+      "Battery": "2290 mAh Extended Runtime"
+    },
+    "image": "https://images.unsplash.com/photo-1516724562728-afc824a36e84?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "CAM-014",
+    "category": "camera",
+    "brand": "DJI",
+    "name": "DJI RS 3 Pro 3-Axis Camera Gimbal Stabilizer",
+    "price_per_day": 1400,
+    "stock": 3,
+    "rating": 4.8,
+    "tags": [
+      "stabilizer",
+      "gimbal",
+      "wedding",
+      "filming",
+      "video",
+      "shoot"
+    ],
+    "specs": {
+      "Payload": "4.5 kg (Supports RED / FX3 / Canon C70)",
+      "Arms": "Extended Carbon Fiber Axis Arms",
+      "Autolock": "Automated Axis Locks",
+      "Focus": "LiDAR Range Finder Support"
+    },
+    "image": "https://images.unsplash.com/photo-1588702547919-26089e690ecc?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "LAP-008",
+    "category": "laptop",
+    "brand": "Apple",
+    "name": "MacBook Pro 16 M3 Max (64GB RAM, 1TB SSD)",
+    "price_per_day": 3600,
+    "stock": 2,
+    "rating": 5.0,
+    "tags": [
+      "coding",
+      "editing",
+      "video",
+      "rendering",
+      "ai",
+      "office"
+    ],
+    "specs": {
+      "CPU": "Apple M3 Max (16-core CPU, 40-core GPU)",
+      "RAM": "64 GB Unified Memory",
+      "Storage": "1 TB Superfast NVMe SSD",
+      "Display": "16.2 inch Liquid Retina XDR (120Hz ProMotion)"
+    },
+    "image": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "LAP-009",
+    "category": "laptop",
+    "brand": "ASUS",
+    "name": "ASUS ROG Zephyrus G16 OLED (RTX 4080)",
+    "price_per_day": 2700,
+    "stock": 2,
+    "rating": 4.8,
+    "tags": [
+      "gaming",
+      "coding",
+      "rendering",
+      "editing",
+      "esports",
+      "rtx"
+    ],
+    "specs": {
+      "CPU": "Intel Core Ultra 9 185H",
+      "GPU": "NVIDIA GeForce RTX 4080 12GB GDDR6",
+      "RAM": "32 GB LPDDR5X",
+      "Display": "16 inch 2.5K 240Hz 0.2ms OLED Rog Nebula"
+    },
+    "image": "https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "LAP-010",
+    "category": "laptop",
+    "brand": "Lenovo",
+    "name": "Lenovo ThinkPad X1 Carbon Gen 11",
+    "price_per_day": 1600,
+    "stock": 3,
+    "rating": 4.7,
+    "tags": [
+      "office",
+      "coding",
+      "travel",
+      "business",
+      "student"
+    ],
+    "specs": {
+      "CPU": "Intel Core i7-1365U vPro",
+      "RAM": "32 GB LPDDR5",
+      "Storage": "1 TB PCIe NVMe SSD",
+      "Weight": "1.12 kg Ultra-Light Carbon Fiber"
+    },
+    "image": "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "PHN-006",
+    "category": "smartphone",
+    "brand": "Apple",
+    "name": "iPhone 15 Pro Max 256GB (Natural Titanium)",
+    "price_per_day": 1400,
+    "stock": 3,
+    "rating": 4.9,
+    "tags": [
+      "travel",
+      "vlog",
+      "camera",
+      "gaming",
+      "4k"
+    ],
+    "specs": {
+      "Chip": "Apple A17 Pro (3nm)",
+      "Camera": "48 MP Main + 5x Optical Telephoto",
+      "Video": "4K60 ProRes to External SSD via USB-C",
+      "Body": "Grade 5 Aerospace Titanium"
+    },
+    "image": "/equipment/PHN-006.jpg"
+  },
+  {
+    "id": "PHN-007",
+    "category": "smartphone",
+    "brand": "Apple",
+    "name": "Apple iPad Pro 12.9 M2 (Wi-Fi + 5G)",
+    "price_per_day": 1300,
+    "stock": 3,
+    "rating": 4.8,
+    "tags": [
+      "editing",
+      "student",
+      "presentation",
+      "travel",
+      "office"
+    ],
+    "specs": {
+      "Chip": "Apple M2 Chip with 8-core CPU",
+      "Display": "12.9 inch Liquid Retina XDR Mini-LED",
+      "Accessories": "Includes Apple Pencil 2 and Magic Keyboard",
+      "Storage": "256 GB SSD"
+    },
+    "image": "/equipment/PHN-007.jpg"
+  },
+  {
+    "id": "GAM-006",
+    "category": "gaming",
+    "brand": "Apple",
+    "name": "Apple Vision Pro Spatial Computing Headset",
+    "price_per_day": 4900,
+    "stock": 1,
+    "rating": 4.9,
+    "tags": [
+      "vr",
+      "spatial",
+      "movie",
+      "presentation",
+      "gaming"
+    ],
+    "specs": {
+      "Displays": "Dual 4K Micro-OLED (23 Million Pixels)",
+      "Chips": "Dual M2 and R1 Real-Time Sensor Processing",
+      "Tracking": "High-Precision Eye and Hand Tracking",
+      "Audio": "Spatial Audio with Dynamic Head Tracking"
+    },
+    "image": "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "GAM-007",
+    "category": "gaming",
+    "brand": "Sony",
+    "name": "Sony PlayStation VR2 (PSVR2 Headset and Controllers)",
+    "price_per_day": 1200,
+    "stock": 3,
+    "rating": 4.7,
+    "tags": [
+      "gaming",
+      "vr",
+      "esports"
+    ],
+    "specs": {
+      "Display": "4K HDR OLED (2000 x 2040 per eye)",
+      "Refresh Rate": "90Hz / 120Hz",
+      "Features": "Sense Controller Haptics and Eye Tracking",
+      "Compatibility": "Requires PS5 Console"
+    },
+    "image": "https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "GAM-008",
+    "category": "gaming",
+    "brand": "ASUS",
+    "name": "ASUS ROG Ally Z1 Extreme Handheld Gaming PC",
+    "price_per_day": 1100,
+    "stock": 3,
+    "rating": 4.6,
+    "tags": [
+      "gaming",
+      "travel",
+      "portable",
+      "esports"
+    ],
+    "specs": {
+      "Processor": "AMD Ryzen Z1 Extreme (8-core/16-thread)",
+      "Display": "7 inch FHD 120Hz 100% sRGB FreeSync Touch",
+      "Storage": "512 GB PCIe 4.0 NVMe SSD + MicroSD slot",
+      "OS": "Windows 11 Home (Runs all PC Game Launchers)"
+    },
+    "image": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "AUD-007",
+    "category": "audio",
+    "brand": "Rode",
+    "name": "Rode Wireless PRO Dual Wireless Lavalier Mic System",
+    "price_per_day": 1500,
+    "stock": 4,
+    "rating": 4.9,
+    "tags": [
+      "microphone",
+      "podcast",
+      "vlog",
+      "wedding",
+      "interview",
+      "youtube"
+    ],
+    "specs": {
+      "Type": "Wireless Microphone System",
+      "Audio": "32-Bit Float On-Board Recording (Zero Clipping)",
+      "Range": "260m (850 ft) Line-of-Sight Transmission",
+      "Includes": "2 Transmitters, 1 Receiver, Smart Charging Case"
+    },
+    "image": "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "AUD-008",
+    "category": "audio",
+    "brand": "DJI",
+    "name": "DJI Mic 2 Wireless Microphone System (Dual Mic)",
+    "price_per_day": 1400,
+    "stock": 4,
+    "rating": 4.8,
+    "tags": [
+      "microphone",
+      "vlog",
+      "podcast",
+      "video",
+      "wedding"
+    ],
+    "specs": {
+      "Type": "Wireless Microphone System",
+      "Audio": "32-Bit Float Internal Recording and Noise Cancelling",
+      "Range": "250m Transmission Range",
+      "Battery": "18-Hour Battery with Charging Case"
+    },
+    "image": "https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "AUD-009",
+    "category": "audio",
+    "brand": "Shure",
+    "name": "Shure SM7B Cardioid Dynamic Vocal Microphone",
+    "price_per_day": 1450,
+    "stock": 3,
+    "rating": 4.9,
+    "tags": [
+      "microphone",
+      "podcast",
+      "music",
+      "streaming",
+      "studio"
+    ],
+    "specs": {
+      "Type": "Studio Dynamic Microphone",
+      "Polar Pattern": "Cardioid Uniform Frequency Response",
+      "Shielding": "Advanced Electromagnetic Hum Rejection",
+      "Includes": "Heavy-duty Boom Arm and Cloudlifter Preamp"
+    },
+    "image": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "AUD-010",
+    "category": "audio",
+    "brand": "Godox",
+    "name": "Godox SL-60W 5600K Studio Video Continuous Light",
+    "price_per_day": 1150,
+    "stock": 4,
+    "rating": 4.6,
+    "tags": [
+      "lighting",
+      "studio",
+      "video",
+      "wedding",
+      "vlog",
+      "shoot"
+    ],
+    "specs": {
+      "Type": "Continuous Studio Video Light",
+      "Power": "60W High-Powered COB LED (4100 lux at 1m)",
+      "Color Temp": "5600K Daylight Balanced (CRI 95+)",
+      "Includes": "Light Stand, Softbox Diffuser and Remote"
+    },
+    "image": "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "PRJ-006",
+    "category": "projector",
+    "brand": "BenQ",
+    "name": "BenQ TK700STi 4K HDR Short Throw Gaming Projector",
+    "price_per_day": 1900,
+    "stock": 2,
+    "rating": 4.8,
+    "tags": [
+      "projector",
+      "movie",
+      "gaming",
+      "4k",
+      "presentation",
+      "party"
+    ],
+    "specs": {
+      "Resolution": "True 4K UHD (3840 x 2160)",
+      "Brightness": "3,000 ANSI Lumens",
+      "Input Lag": "16ms Low Latency for 4K/60Hz Gaming",
+      "Screen Size": "100 inch at just 6.5 feet distance"
+    },
+    "image": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "PRJ-007",
+    "category": "projector",
+    "brand": "XGIMI",
+    "name": "XGIMI Horizon Ultra 4K Projector (Dolby Vision)",
+    "price_per_day": 2200,
+    "stock": 2,
+    "rating": 4.9,
+    "tags": [
+      "projector",
+      "movie",
+      "party",
+      "4k",
+      "presentation"
+    ],
+    "specs": {
+      "Light Source": "Dual Light (Laser + LED Hybrid)",
+      "Brightness": "2,300 ISO Lumens with Dolby Vision HDR",
+      "Audio": "Built-in Harman Kardon 24W Speakers",
+      "Smart OS": "Android TV with Auto Keystone and Screen Adapt"
+    },
+    "image": "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": "HPH-006",
+    "category": "headphones",
+    "brand": "Bose",
+    "name": "Bose QuietComfort Ultra Wireless Headphones",
+    "price_per_day": 1400,
+    "stock": 3,
+    "rating": 4.8,
+    "tags": [
+      "travel",
+      "music",
+      "noise cancelling",
+      "calls"
+    ],
+    "specs": {
+      "Noise Cancelling": "World-Class CustomTune Active Noise Cancellation",
+      "Audio": "Bose Immersive Spatial Audio",
+      "Battery": "Up to 24 Hours Battery Life",
+      "Comfort": "Ultra-Soft Protein Leather Ear Cushions"
+    },
+    "image": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80"
+  }
+]

@@ -1,0 +1,341 @@
+"""Knowledge Base & Question-Answering engine for Equipment Rental.
+Handles policies, FAQs, rental terms, and item-specific questions in English and Tanglish.
+"""
+import re
+
+FAQ_DATABASE = [
+    {
+        "id": "trust_return_guarantee",
+        "title": "100% Equipment Return Guarantee & Asset Protection",
+        "patterns": [
+            r"\b(return\s*guarantee|theft|non\s*return|safe|100%\s*return|thiruttu|thiruda|safety|security\s*system)\b",
+            r"\b(return\s*aaguma|return\s*panla\s*na|namburathu|epdi\s*namburathu|fraud|cheat|police|fir|agreement)\b",
+            r"\b(how\s+to\s+trust|how\s+do\s+you\s+guarantee|will\s+they\s+return|what\s+if\s+customer\s+does\s+not\s+return)\b",
+        ],
+        "answer": (
+            "🛡️ **100% Equipment Return Guarantee & 3-Tier Asset Protection System**:\n\n"
+            "We protect all equipment and ensure 100% verified returns using 3 strict layers:\n\n"
+            "1️⃣ **Digital KYC & Live Biometric Selfie:** Every customer is verified via official UIDAI DigiLocker (Aadhaar/DL) and 99.1% AI biometric facial match before handover.\n"
+            "2️⃣ **Legal Rental Lease (OTP E-Sign):** Signed under **IPC Sections 405/406 & Bharatiya Nyaya Sanhita (BNS) 316** (Criminal Breach of Trust). Failure to return within 48h triggers immediate police recovery & FIR proceedings.\n"
+            "3️⃣ **Smart Refundable Security Deposit:** First-time rentals include an escrow security deposit (₹1,500 – ₹3,000), automatically refunded to UPI within 2 hours of post-rental return.\n"
+            "💻 *Bonus:* Laptops & MacBooks are configured with remote MDM immobilization lock if not returned."
+        ),
+        "cta": "All rentals are 100% verified and legally insured. What gear would you like to rent?",
+        "quick": ["Security deposit?", "Required documents?", "Browse Laptops", "Browse Cameras"]
+    },
+    {
+        "id": "deposit",
+        "title": "Security Deposit Policy",
+        "patterns": [
+            r"\b(security\s*deposit|deposit|advance|token\s*amount)\b",
+            r"\b(advance\s*panam|deposit\s*irukka|deposit\s*evlo|deposit\s*thevaya)\b",
+            r"\b(is\s+there\s+(?:a\s+)?deposit|how\s+much\s+deposit|refundable)\b",
+        ],
+        "answer": (
+            "🛡️ **Security Deposit Policy**:\n\n"
+            "• **First-Time Rentals:** Temporary refundable security deposit based on gear (MacBooks/Laptops: ₹3,000, Cameras/Drones: ₹2,000, Audio/Gaming: ₹1,500).\n"
+            "• **100% Instant Refund:** Released automatically to your UPI / original payment route within **2 hours** of equipment return and AI condition check.\n"
+            "• **Verified VIP Members:** **₹0 (Zero Deposit)** for repeat customers with verified trust history."
+        ),
+        "cta": "Would you like to check out available gear or book an item?",
+        "quick": ["Laptops", "Cameras", "Gaming Devices", "How to book?"]
+    },
+    {
+        "id": "documents",
+        "title": "Required Documents & ID Proof",
+        "patterns": [
+            r"\b(document|documents|id\s*proof|kyc|identity|verification|paperwork)\b",
+            r"\b(aadhar|pan\s*card|passport|driving\s*licen[sc]e)\b",
+            r"\b(what\s+docs|which\s+document|id\s*thevaya|documents\s*enna|enna\s*id)\b",
+        ],
+        "answer": (
+            "📄 **Required Documents & Verification**:\n\n"
+            "To rent equipment, you only need simple 1-minute digital verification:\n"
+            "1️⃣ **Government Photo ID:** Aadhaar Card (DigiLocker direct verification) or Driving License.\n"
+            "2️⃣ **Live Biometric Selfie:** 99.1% AI facial liveness match with your Aadhaar photo.\n"
+            "3️⃣ **Contact Verification:** Valid 10-digit mobile number for E-Sign OTP.\n\n"
+            "✨ *No physical paperwork needed — 100% digital, paperless, and verified in seconds!*"
+        ),
+        "cta": "Ready to rent? Tell me what equipment you need or pick a category:",
+        "quick": ["Rent a Laptop", "Rent a Camera", "Gaming Consoles", "Security deposit?"]
+    },
+    {
+        "id": "delivery",
+        "title": "Delivery & Pickup",
+        "patterns": [
+            r"\b(delivery|deliver|shipping|pickup|pick\s*up|doorstep|courier|transport)\b",
+            r"\b(delivery\s*irukka|veetukku\s*varuma|delivery\s*charge|delivery\s*time)\b",
+            r"\b(how\s+do\s+i\s+get|where\s+to\s+collect|hub\s+location)\b",
+        ],
+        "answer": (
+            "🚚 **Delivery & Pickup Details**:\n\n"
+            "• **Fast Doorstep Delivery:** Available within 2–4 hours across city limits.\n"
+            "• **Free Delivery:** All orders over ₹1,500 qualify for **FREE doorstep delivery & return pickup**!\n"
+            "• **Self-Pickup:** You can also collect equipment directly from our local fulfillment hubs.\n"
+            "• **Hassle-Free Return:** Our agent picks up the gear from your location at the end of your rental period."
+        ),
+        "cta": "Tell me what you'd like to book today:",
+        "quick": ["Rent for 3 days", "Check availability", "Delivery charges", "Browse equipment"]
+    },
+    {
+        "id": "cancellation",
+        "title": "Cancellation & Refund Policy",
+        "patterns": [
+            r"\b(cancel|cancellation|refund|money\s*back|reschedule)\b",
+            r"\b(cancel\s*panna|cancel\s*panlama|refund\s*kedaikuma|cancellation\s*policy)\b",
+            r"\b(can\s+i\s+cancel|what\s+if\s+i\s+cancel)\b",
+        ],
+        "answer": (
+            "🔄 **Cancellation & Refund Policy**:\n\n"
+            "• **100% Full Refund:** Cancel up to **12 hours before** scheduled delivery with zero penalty.\n"
+            "• **Easy 1-Click Cancellation:** Say *'cancel booking BK123456'* right in this chat or use the 'Track Booking' tab.\n"
+            "• **Instant Processing:** Refunds are processed back to your original source account within 24 hours.\n"
+            "• **Free Date Rescheduling:** Reschedule your booking dates anytime for free before dispatch."
+        ),
+        "cta": "Have an existing booking or need a new one?",
+        "quick": ["Check my booking", "Start new booking", "View catalog"]
+    },
+    {
+        "id": "damage",
+        "title": "Damage & Protection Policy",
+        "patterns": [
+            r"\b(damage|break|broken|scratch|repair|insurance|warranty|liquid\s*spill|stolen|loss)\b",
+            r"\b(damage\s*aana|udanjiduchuna|repair\s*cost|insurance\s*irukka)\b",
+        ],
+        "answer": (
+            "🛡️ **Equipment Protection & Damage Policy**:\n\n"
+            "• **Normal Wear & Tear:** Minor cosmetic scratches are 100% covered at **zero cost**.\n"
+            "• **Equipment Health Check:** Each item is tested and sanitized before handover in your presence.\n"
+            "• **Accidental Damage Cover:** Optional Damage Waiver for ₹99/day covers up to 80% of accidental repair costs.\n"
+            "• **Official Repair:** In rare cases of severe damage, repairs are assessed at authorized brand service centers only."
+        ),
+        "cta": "All our items are checked and certified. What can I find for you?",
+        "quick": ["Laptops", "DSLR Cameras", "Smartphones", "Audio Gear"]
+    },
+    {
+        "id": "payment",
+        "title": "Payment Options",
+        "patterns": [
+            r"\b(payment|pay|upi|gpay|google\s*pay|phonepe|paytm|cash\s*on\s*delivery|cod|credit\s*card|debit\s*card|net\s*banking)\b",
+            r"\b(payment\s*epdi|panam\s*epdi|epdi\s*pay\s*panrathu|payment\s*methods)\b",
+        ],
+        "answer": (
+            "💳 **Accepted Payment Methods**:\n\n"
+            "• **UPI:** Google Pay, PhonePe, Paytm, BHIM, Cred.\n"
+            "• **Cards:** All Visa, MasterCard, RuPay Debit & Credit Cards.\n"
+            "• **Pay on Delivery (COD):** Inspect equipment at your doorstep first, then pay via UPI or Cash.\n"
+            "• **Net Banking:** Supported across all leading Indian banks."
+        ),
+        "cta": "Ready to rent? Pick an equipment category to begin:",
+        "quick": ["Laptops", "Cameras", "Gaming", "Headphones"]
+    },
+    {
+        "id": "how_to_book",
+        "title": "How to Book / Rental Process",
+        "patterns": [
+            r"\b(how\s+to\s+book|how\s+does\s+it\s+work|booking\s+process|steps\s+to\s+rent|rental\s+process)\b",
+            r"\b(epdi\s*book\s*panrathu|booking\s*steps|how\s*to\s*rent|rent\s*panlama)\b",
+        ],
+        "answer": (
+            "🚀 **How to Book Equipment in 3 Easy Steps**:\n\n"
+            "1️⃣ **Choose Gear:** Tell me what you need (e.g. *“MacBook Air for 3 days”* or *“Sony camera for wedding”*).\n"
+            "2️⃣ **Select Dates:** Provide your start date and duration (1 to 30 days).\n"
+            "3️⃣ **Quick Confirm:** Provide your name, phone & email — your booking confirmation & Booking ID are generated instantly!\n\n"
+            "💡 *You can also use our visual **Manual Booking Wizard** tab anytime!*"
+        ),
+        "cta": "Let's find you the perfect equipment right now. What do you need?",
+        "quick": ["Laptops for coding", "Cameras for vlogging", "PS5 Console", "Projector"]
+    },
+    {
+        "id": "duration_extension",
+        "title": "Rental Duration & Extensions",
+        "patterns": [
+            r"\b(extend|extension|duration|min\s*days|max\s*days|how\s*many\s*days|longer|month|months)\b",
+            r"\b(extend\s*panna|dates\s*mathanuma|dates\s*extend|evlo\s*naal)\b",
+        ],
+        "answer": (
+            "⏳ **Rental Duration & Extensions**:\n\n"
+            "• **Rental Period:** Rent equipment from **1 day up to 30 days**.\n"
+            "• **Easy Extension:** Need more time? Request an extension at least 12 hours before end date, and if available, we will extend at the same daily rate.\n"
+            "• **Long Term Discounts:** Rentals of 7+ days get 10% off; 14+ days get 20% off!"
+        ),
+        "cta": "Tell me your equipment and dates:",
+        "quick": ["Weekend rental", "1 week rental", "Laptops", "Cameras"]
+    },
+    {
+        "id": "support",
+        "title": "Customer Support & Contact",
+        "patterns": [
+            r"\b(contact|support|phone\s*number|email|call|helpdesk|office|store\s*location|address)\b",
+            r"\b(contact\s*panrathu|phone\s*number\s*enna|support\s*irukka|telfon|help\s*number)\b",
+            r"தொடர்பு|உதவி\s*எண்|தொலைபேசி|வாடிக்கையாளர்\s*சேவை",
+        ],
+        "answer": (
+            "📞 **Customer Support & Store Hubs**:\n\n"
+            "• **Helpline:** +91 98765 43210 (Open 9:00 AM – 9:00 PM daily)\n"
+            "• **Email:** support@equipai-rentals.com\n"
+            "• **WhatsApp:** +91 98765 43210\n"
+            "• **Hubs:** Available in Chennai, Bengaluru, Hyderabad, and Mumbai for quick pickup and express delivery."
+        ),
+        "cta": "I can also help you search, compare, and book equipment right here! What would you like to see?",
+        "quick": ["Browse Laptops", "Browse Cameras", "How to book?"]
+    }
+]
+
+
+def match_faq(text):
+    """Check if the text matches any knowledge FAQ topic."""
+    t = text.lower().strip()
+    best_match = None
+    best_score = 0
+    for faq in FAQ_DATABASE:
+        for pat in faq["patterns"]:
+            if re.search(pat, t, re.I):
+                score = len(pat)
+                if score > best_score:
+                    best_score = score
+                    best_match = faq
+    return best_match
+
+
+# Common non-electronic / non-catalog items to explicitly report as NOT AVAILABLE
+UNSUPPORTED_ITEMS = {
+    "car": "Cars / Automobiles", "கார்": "Cars / Automobiles",
+    "bike": "Two Wheelers / Bikes", "பைக்": "Two Wheelers / Bikes",
+    "motorcycle": "Motorcycles", "scooter": "Two Wheelers / Scooters",
+    "cycle": "Bicycles / Cycles", "bicycle": "Bicycles / Cycles", "சைக்கிள்": "Bicycles / Cycles", "வண்டி": "Vehicles",
+    "tractor": "Agricultural Tractors", "டிராக்டர்": "Agricultural Tractors",
+    "auto": "Auto Rickshaws", "lorry": "Trucks / Heavy Vehicles", "truck": "Trucks",
+    "washing machine": "Home Appliances (Washing Machine)", "வாஷிங் மெஷின்": "Home Appliances (Washing Machine)",
+    "fridge": "Refrigerators", "refrigerator": "Refrigerators", "பிரிட்ஜ்": "Refrigerators",
+    "ac": "Air Conditioners", "air conditioner": "Air Conditioners", "ஏசி": "Air Conditioners",
+    "cooler": "Air Coolers", "fan": "Fans",
+    "microwave": "Microwaves / Ovens", "oven": "Kitchen Ovens",
+    "furniture": "Furniture Items", "sofa": "Furniture (Sofa)",
+    "cot": "Furniture (Bed/Cot)", "bed": "Furniture (Bed)",
+    "chair": "Chairs / Seating", "table": "Tables / Desks", "நாற்காலி": "Furniture", "மேஜை": "Furniture",
+    "tv": "Television Sets (We offer 4K Cinema Projectors instead)",
+    "television": "Television Sets (We offer 4K Cinema Projectors instead)", "டிவி": "Television Sets",
+    "dress": "Dresses / Apparel", "saree": "Sarees / Clothing", "clothes": "Clothes",
+    "suit": "Suits / Costumes", "ஆடை": "Clothing", "துணி": "Clothing",
+    "jewellery": "Jewellery", "jewelry": "Jewellery", "gold": "Gold & Jewellery", "silver": "Silver & Jewellery", "நகை": "Jewellery",
+    "house": "House Rentals", "flat": "Apartments / Flats", "room": "Room Rentals", "வீடு": "Houses", "ரூம்": "Rooms",
+    "generator": "Industrial Diesel Generators", "genset": "Generators",
+    "tent": "Event Tents / Shamiyana", "shamiyana": "Event Shamiyana",
+    "catering": "Catering Vessels / Utensils", "vessels": "Catering Utensils", "பாத்திரம்": "Catering Utensils",
+    "oxygen": "Medical Oxygen Cylinders", "wheelchair": "Wheelchairs", "hospital bed": "Hospital Beds",
+    "printer": "Printers / Scanners", "xerox": "Xerox / Copier Machines",
+    "smartwatch": "Smartwatches (We focus on Pro Media & Computing)", "apple watch": "Apple Watches", "galaxy watch": "Smartwatches"
+}
+
+
+def check_unsupported_item(text):
+    """Detect if the user is asking for items not in our rental catalog."""
+    low = text.lower()
+    for kw, label in UNSUPPORTED_ITEMS.items():
+        if re.search(rf"(?:^|\b|\s){re.escape(kw)}s?(?:$|\b|\s)", low):
+            return label
+    return None
+
+
+DISTINCTIVE_ITEM_KEYWORDS = {
+    "drone": "CAM-008", "mini 4 pro": "CAM-008", "mavic": "CAM-009",
+    "fx3": "CAM-010", "cinema camera": "CAM-010",
+    "a7 iv": "CAM-011", "a7iv": "CAM-011", "a7 iii": "CAM-005", "a7iii": "CAM-005",
+    "eos r5": "CAM-012", "r5": "CAM-012", "eos r6": "CAM-003", "r6": "CAM-003",
+    "insta360": "CAM-013", "x4": "CAM-013", "360 camera": "CAM-013",
+    "gimbal": "CAM-014", "rs 3": "CAM-014", "rs3": "CAM-014", "stabilizer": "CAM-014",
+    "gopro": "CAM-007", "hero 12": "CAM-007", "hero12": "CAM-007",
+    "m3 max": "LAP-008", "macbook 16": "LAP-008", "macbook pro 16": "LAP-008",
+    "zephyrus": "LAP-009", "rog zephyrus": "LAP-009", "g16": "LAP-009",
+    "x1 carbon": "LAP-010", "thinkpad x1": "LAP-010",
+    "15 pro max": "PHN-006", "iphone 15 pro max": "PHN-006",
+    "ipad": "PHN-007", "ipad pro": "PHN-007",
+    "vision pro": "GAM-006", "apple vision": "GAM-006",
+    "psvr": "GAM-007", "psvr2": "GAM-007", "playstation vr": "GAM-007",
+    "rog ally": "GAM-008", "steam deck": "GAM-005",
+    "wireless pro": "AUD-007", "rode wireless": "AUD-007",
+    "dji mic": "AUD-008", "dji mic 2": "AUD-008",
+    "sm7b": "AUD-009", "shure sm7b": "AUD-009",
+    "godox": "AUD-010", "sl60": "AUD-010", "studio light": "AUD-010", "video light": "AUD-010",
+    "tk700": "PRJ-006", "gaming projector": "PRJ-006",
+    "horizon ultra": "PRJ-007", "xgimi": "PRJ-007",
+    "bose ultra": "HPH-006", "quietcomfort ultra": "HPH-006",
+    "airpods max": "HPH-003", "wh-1000xm5": "HPH-001", "xm5": "HPH-001",
+    "ps5": "GAM-001", "playstation 5": "GAM-001",
+    "xbox": "GAM-002", "switch": "GAM-003", "quest 3": "GAM-004", "meta quest": "GAM-004",
+}
+
+
+def find_item_in_text(text, catalog):
+    """Find specific equipment item mentioned in the text with distinctive aliases."""
+    low = text.lower()
+    
+    # 1. Direct ID match
+    clean_id = text.strip().upper()
+    if clean_id in catalog.by_id:
+        return catalog.by_id[clean_id]
+
+    # 2. Distinctive model keyword match
+    for kw, item_id in DISTINCTIVE_ITEM_KEYWORDS.items():
+        if re.search(rf"\b{re.escape(kw)}\b", low):
+            if item_id in catalog.by_id:
+                return catalog.by_id[item_id]
+
+    # 3. Direct item full name match
+    for it in catalog.items:
+        if it["name"].lower() in low:
+            return it
+
+    # 4. Fuzzy match on brand + model tokens
+    best_item = None
+    max_tokens = 0
+    words = set(re.findall(r"[a-z0-9]+", low))
+    for it in catalog.items:
+        name_words = set(re.findall(r"[a-z0-9]+", it["name"].lower()))
+        matched = len(words & name_words)
+        if matched >= 2 and matched > max_tokens:
+            max_tokens = matched
+            best_item = it
+            
+    return best_item
+
+
+def answer_item_inquiry(item, text):
+    """Generate a comprehensive, relevant answer about a specific equipment item."""
+    t = text.lower()
+    specs_list = [f"**{k}:** {v}" for k, v in item.get("specs", {}).items()]
+    specs_str = " · ".join(specs_list)
+    tags_str = ", ".join(item.get("tags", []))
+    rate = f"₹{item['price_per_day']:,}/day"
+    avail = item.get("stock", 1)
+
+    is_price_q = bool(re.search(r"\b(price|cost|rate|rent|evlo|evalo|how\s+much|charge|fee|vila|vilai)\b", t))
+    is_specs_q = bool(re.search(r"\b(specs?|specifications?|features?|ram|storage|display|sensor|resolution|processor|battery|details)\b", t))
+    is_avail_q = bool(re.search(r"\b(available|stock|irukka|iruka|units|in\s*stock|ready|kedaikuma)\b", t))
+
+    lines = []
+    if is_price_q:
+        lines.append(f"💰 The **{item['name']}** rents for **{rate}**.")
+        lines.append(f"• **Rating:** {item['rating']} ★")
+        lines.append(f"• **Stock Available:** {avail} units in hub")
+        lines.append(f"• **Key Specs:** {specs_str}")
+    elif is_specs_q:
+        lines.append(f"⚙️ **Specifications for {item['name']}**:")
+        for k, v in item.get("specs", {}).items():
+            lines.append(f"• **{k}:** {v}")
+        lines.append(f"• **Rate:** {rate} · **Rating:** {item['rating']} ★")
+        lines.append(f"• **Best For:** {tags_str}")
+    elif is_avail_q:
+        lines.append(f"📦 Yes! The **{item['name']}** is currently **available** ({avail} unit(s) in stock).")
+        lines.append(f"• **Rate:** {rate} · **Rating:** {item['rating']} ★")
+        lines.append(f"• **Specs:** {specs_str}")
+    else:
+        lines.append(f"🌟 **{item['name']}** ({item['brand']}):")
+        lines.append(f"• **Rate:** {rate} · **Rating:** {item['rating']} ★")
+        lines.append(f"• **Specs:** {specs_str}")
+        lines.append(f"• **Ideal For:** {tags_str}")
+
+    lines.append(f"\n👉 Would you like to **book the {item['name']}**? Just tell me your dates (e.g. *“tomorrow for 3 days”*) or click below!")
+    return "\n".join(lines)
+

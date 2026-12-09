@@ -1,0 +1,436 @@
+[
+  {
+    "id": "LAP-001",
+    "name": "Dell XPS 15",
+    "category": "laptop",
+    "image": "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1593642632823-8f785ba67e45"
+  },
+  {
+    "id": "LAP-002",
+    "name": "MacBook Pro 14 M3",
+    "category": "laptop",
+    "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1517336714731-489689fd1ca8"
+  },
+  {
+    "id": "LAP-003",
+    "name": "MacBook Air M2",
+    "category": "laptop",
+    "image": "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1611186871348-b1ce696e52c9"
+  },
+  {
+    "id": "LAP-004",
+    "name": "Lenovo ThinkPad E14",
+    "category": "laptop",
+    "image": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1588872657578-7efd1f1555ed"
+  },
+  {
+    "id": "LAP-005",
+    "name": "HP Pavilion 15",
+    "category": "laptop",
+    "image": "https://images.unsplash.com/photo-1544731612-de292439cc67?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1544731612-de292439cc67"
+  },
+  {
+    "id": "LAP-006",
+    "name": "ASUS ROG Strix G16",
+    "category": "laptop",
+    "image": "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1603302576837-37561b2e2302"
+  },
+  {
+    "id": "LAP-007",
+    "name": "Acer Aspire 5",
+    "category": "laptop",
+    "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1496181133206-80ce9b88a853"
+  },
+  {
+    "id": "PHN-001",
+    "name": "iPhone 15 Pro",
+    "category": "smartphone",
+    "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1695048133142-1a20484d2569"
+  },
+  {
+    "id": "PHN-002",
+    "name": "Samsung Galaxy S24 Ultra",
+    "category": "smartphone",
+    "image": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1610945265064-0e34e5519bbf"
+  },
+  {
+    "id": "PHN-003",
+    "name": "Google Pixel 8",
+    "category": "smartphone",
+    "image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1598327105666-5b89351aff97"
+  },
+  {
+    "id": "PHN-004",
+    "name": "OnePlus 12",
+    "category": "smartphone",
+    "image": "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1565849904461-04a58ad377e0"
+  },
+  {
+    "id": "PHN-005",
+    "name": "Redmi Note 13 Pro",
+    "category": "smartphone",
+    "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1511707171634-5f897ff02aa9"
+  },
+  {
+    "id": "HPH-001",
+    "name": "Sony WH-1000XM5",
+    "category": "headphones",
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1505740420928-5e560c06d30e"
+  },
+  {
+    "id": "HPH-002",
+    "name": "Bose QuietComfort 45",
+    "category": "headphones",
+    "image": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1546435770-a3e426bf472b"
+  },
+  {
+    "id": "HPH-003",
+    "name": "Apple AirPods Max",
+    "category": "headphones",
+    "image": "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1545454675-3531b543be5d"
+  },
+  {
+    "id": "HPH-004",
+    "name": "JBL Tune 760NC",
+    "category": "headphones",
+    "image": "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1484704849700-f032a568e944"
+  },
+  {
+    "id": "HPH-005",
+    "name": "boAt Rockerz 450",
+    "category": "headphones",
+    "image": "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1583394838336-acd977736f90"
+  },
+  {
+    "id": "CAM-001",
+    "name": "Canon EOS 1500D",
+    "category": "camera",
+    "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1516035069371-29a1b244cc32"
+  },
+  {
+    "id": "CAM-002",
+    "name": "Canon EOS 200D II",
+    "category": "camera",
+    "image": "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1502920917128-1aa500764cbd"
+  },
+  {
+    "id": "CAM-003",
+    "name": "Canon EOS R6",
+    "category": "camera",
+    "image": "https://images.unsplash.com/photo-1512790182412-b19e6d62bc39?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1512790182412-b19e6d62bc39"
+  },
+  {
+    "id": "CAM-004",
+    "name": "Canon PowerShot G7 X Mark III",
+    "category": "camera",
+    "image": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1526170375885-4d8ecf77b99f"
+  },
+  {
+    "id": "CAM-005",
+    "name": "Sony Alpha A7 III",
+    "category": "camera",
+    "image": "https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1510127034890-ba27508e9f1c"
+  },
+  {
+    "id": "CAM-006",
+    "name": "Nikon D5600",
+    "category": "camera",
+    "image": "https://images.unsplash.com/photo-1495707902641-75cac588d2e9?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1495707902641-75cac588d2e9"
+  },
+  {
+    "id": "CAM-007",
+    "name": "GoPro HERO12 Black",
+    "category": "camera",
+    "image": "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1527799820374-dcf8d9d4a388"
+  },
+  {
+    "id": "GAM-001",
+    "name": "Sony PlayStation 5",
+    "category": "gaming",
+    "image": "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1606813907291-d86efa9b94db"
+  },
+  {
+    "id": "GAM-002",
+    "name": "Xbox Series X",
+    "category": "gaming",
+    "image": "https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1621259182978-fbf93132d53d"
+  },
+  {
+    "id": "GAM-003",
+    "name": "Nintendo Switch OLED",
+    "category": "gaming",
+    "image": "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1578303512597-81e6cc155b3e"
+  },
+  {
+    "id": "GAM-004",
+    "name": "Meta Quest 3",
+    "category": "gaming",
+    "image": "https://images.unsplash.com/photo-1622979135225-d2ba269bc1df?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1622979135225-d2ba269bc1df"
+  },
+  {
+    "id": "GAM-005",
+    "name": "Steam Deck OLED",
+    "category": "gaming",
+    "image": "https://images.unsplash.com/photo-1612287233215-68045610b784?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1612287233215-68045610b784"
+  },
+  {
+    "id": "PRJ-001",
+    "name": "Epson EB-X49",
+    "category": "projector",
+    "image": "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1517604931442-7e0c8ed2963c"
+  },
+  {
+    "id": "PRJ-002",
+    "name": "BenQ MW535",
+    "category": "projector",
+    "image": "https://images.unsplash.com/photo-1461151304267-38535e780c79?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1461151304267-38535e780c79"
+  },
+  {
+    "id": "PRJ-003",
+    "name": "Sony VPL-EX455",
+    "category": "projector",
+    "image": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1574717024653-61fd2cf4d44d"
+  },
+  {
+    "id": "PRJ-004",
+    "name": "Xiaomi Smart Projector 2",
+    "category": "projector",
+    "image": "https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1535016120720-40c646be5580"
+  },
+  {
+    "id": "PRJ-005",
+    "name": "Portronics Beem 440",
+    "category": "projector",
+    "image": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1524758631624-e2822e304c36"
+  },
+  {
+    "id": "AUD-001",
+    "name": "JBL PartyBox 110",
+    "category": "audio",
+    "image": "https://images.unsplash.com/photo-1543512214-318c7553f230?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1543512214-318c7553f230"
+  },
+  {
+    "id": "AUD-002",
+    "name": "Bose SoundLink Revolve+ II",
+    "category": "audio",
+    "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1608043152269-423dbba4e7e1"
+  },
+  {
+    "id": "AUD-003",
+    "name": "Sony SRS-XB43",
+    "category": "audio",
+    "image": "https://images.unsplash.com/photo-1558089687-f282ffcbc126?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1558089687-f282ffcbc126"
+  },
+  {
+    "id": "AUD-004",
+    "name": "Shure SM58",
+    "category": "audio",
+    "image": "https://images.unsplash.com/photo-1520523839898-50712825e3a7?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1520523839898-50712825e3a7"
+  },
+  {
+    "id": "AUD-005",
+    "name": "Rode Wireless GO II",
+    "category": "audio",
+    "image": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1590602847861-f357a9332bbc"
+  },
+  {
+    "id": "AUD-006",
+    "name": "Blue Yeti USB Mic",
+    "category": "audio",
+    "image": "https://images.unsplash.com/photo-1583795128727-6ec3642408f8?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1583795128727-6ec3642408f8"
+  },
+  {
+    "id": "CAM-008",
+    "name": "DJI Mini 4 Pro Drone (4K/60fps HDR)",
+    "category": "camera",
+    "image": "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1508614589041-895b88991e3e"
+  },
+  {
+    "id": "CAM-009",
+    "name": "DJI Mavic 3 Pro Cine Drone (Triple Camera)",
+    "category": "camera",
+    "image": "https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1473968512647-3e447244af8f"
+  },
+  {
+    "id": "CAM-010",
+    "name": "Sony FX3 Cinema Line Full-Frame Camera",
+    "category": "camera",
+    "image": "https://images.unsplash.com/photo-1589872715822-4933a38b5569?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1589872715822-4933a38b5569"
+  },
+  {
+    "id": "CAM-011",
+    "name": "Sony Alpha A7 IV Mirrorless Camera",
+    "category": "camera",
+    "image": "https://images.unsplash.com/photo-1607462109225-6b64ae2dd3cb?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1607462109225-6b64ae2dd3cb"
+  },
+  {
+    "id": "CAM-012",
+    "name": "Canon EOS R5 Mirrorless Camera (8K RAW)",
+    "category": "camera",
+    "image": "https://images.unsplash.com/photo-1564466809058-bf4114d55352?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1564466809058-bf4114d55352"
+  },
+  {
+    "id": "CAM-013",
+    "name": "Insta360 X4 8K 360-Degree Action Camera",
+    "category": "camera",
+    "image": "https://images.unsplash.com/photo-1516724562728-afc824a36e84?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1516724562728-afc824a36e84"
+  },
+  {
+    "id": "CAM-014",
+    "name": "DJI RS 3 Pro 3-Axis Camera Gimbal Stabilizer",
+    "category": "camera",
+    "image": "https://images.unsplash.com/photo-1588702547919-26089e690ecc?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1588702547919-26089e690ecc"
+  },
+  {
+    "id": "LAP-008",
+    "name": "MacBook Pro 16 M3 Max (64GB RAM, 1TB SSD)",
+    "category": "laptop",
+    "image": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1531297484001-80022131f5a1"
+  },
+  {
+    "id": "LAP-009",
+    "name": "ASUS ROG Zephyrus G16 OLED (RTX 4080)",
+    "category": "laptop",
+    "image": "https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1587614382346-4ec70e388b28"
+  },
+  {
+    "id": "LAP-010",
+    "name": "Lenovo ThinkPad X1 Carbon Gen 11",
+    "category": "laptop",
+    "image": "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1525547719571-a2d4ac8945e2"
+  },
+  {
+    "id": "PHN-006",
+    "name": "iPhone 15 Pro Max 256GB (Natural Titanium)",
+    "category": "smartphone",
+    "image": "https://images.unsplash.com/photo-1696446701796-da61225697cc?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1696446701796-da61225697cc"
+  },
+  {
+    "id": "PHN-007",
+    "name": "Apple iPad Pro 12.9 M2 (Wi-Fi + 5G)",
+    "category": "smartphone",
+    "image": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1544244015-0df4b3ffc6b0"
+  },
+  {
+    "id": "GAM-006",
+    "name": "Apple Vision Pro Spatial Computing Headset",
+    "category": "gaming",
+    "image": "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1593508512255-86ab42a8e620"
+  },
+  {
+    "id": "GAM-007",
+    "name": "Sony PlayStation VR2 (PSVR2 Headset and Controllers)",
+    "category": "gaming",
+    "image": "https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1535223289827-42f1e9919769"
+  },
+  {
+    "id": "GAM-008",
+    "name": "ASUS ROG Ally Z1 Extreme Handheld Gaming PC",
+    "category": "gaming",
+    "image": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1550745165-9bc0b252726f"
+  },
+  {
+    "id": "AUD-007",
+    "name": "Rode Wireless PRO Dual Wireless Lavalier Mic System",
+    "category": "audio",
+    "image": "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1598488035139-bdbb2231ce04"
+  },
+  {
+    "id": "AUD-008",
+    "name": "DJI Mic 2 Wireless Microphone System (Dual Mic)",
+    "category": "audio",
+    "image": "https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1571266028243-3716f02d2d2e"
+  },
+  {
+    "id": "AUD-009",
+    "name": "Shure SM7B Cardioid Dynamic Vocal Microphone",
+    "category": "audio",
+    "image": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1590602847861-f357a9332bbc"
+  },
+  {
+    "id": "AUD-010",
+    "name": "Godox SL-60W 5600K Studio Video Continuous Light",
+    "category": "audio",
+    "image": "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1517457373958-b7bdd4587205"
+  },
+  {
+    "id": "PRJ-006",
+    "name": "BenQ TK700STi 4K HDR Short Throw Gaming Projector",
+    "category": "projector",
+    "image": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1489599849927-2ee91cede3ba"
+  },
+  {
+    "id": "PRJ-007",
+    "name": "XGIMI Horizon Ultra 4K Projector (Dolby Vision)",
+    "category": "projector",
+    "image": "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1517604931442-7e0c8ed2963c"
+  },
+  {
+    "id": "HPH-006",
+    "name": "Bose QuietComfort Ultra Wireless Headphones",
+    "category": "headphones",
+    "image": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80",
+    "photo_id": "1590658268037-6bf12165a8df"
+  }
+]
