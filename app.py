@@ -18,9 +18,7 @@ if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 if PACKAGE_DIR not in sys.path:
     sys.path.insert(0, PACKAGE_DIR)
-
 from equipment_rental_ai.app import create_app
-
 if __name__ == "__main__":
     app = create_app()
     port = int(os.environ.get("PORT", 5000))
