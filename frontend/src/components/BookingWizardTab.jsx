@@ -1220,14 +1220,14 @@ export default function BookingWizardTab({ preselectedItem, onResetPreselected, 
         <SmsVoucherModal
           isOpen={smsModalOpen}
           onClose={() => setSmsModalOpen(false)}
-          bookingData={bookingResult}
+          booking={bookingResult}
         />
 
         {/* AI Condition Scanner Modal */}
         <ConditionScannerModal
           isOpen={scannerModalOpen}
           onClose={() => setScannerModalOpen(false)}
-          equipmentName={bookingResult?.item_name || bookingResult?.equipment_name || bookingResult?.equipment_id}
+          equipmentItem={selectedItem || (bookingResult ? { id: bookingResult.item_id, name: bookingResult.item_name } : null)}
           bookingId={bookingResult?.id || bookingResult?.booking_id}
         />
 

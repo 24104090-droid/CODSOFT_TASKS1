@@ -23,7 +23,7 @@ def _term_rx(terms):
 
 
 CATEGORY_TERMS = {
-    "laptop": ["laptop", "notebook", "macbook", "ultrabook", "lappy", "கணினி", "லேப்டாப்", "மடிக்கணினி"],
+    "laptop": ["laptop", "notebook", "macbook", "ultrabook", "lappy", "thinkpad", "computer", "கணினி", "லேப்டாப்", "மடிக்கணினி"],
     "smartphone": ["smartphone", "phone", "mobile", "iphone", "android", "cellphone", "ipad", "tablet", "tab", "மொபைல்", "போன்", "கைபேசி", "ஐபேட்"],
     "headphones": ["headphone", "earphone", "earbud", "headset", "airpod", "ஹெட்போன்"],
     "camera": ["camera", "dslr", "mirrorless", "gopro", "drone", "gimbal", "insta360", "action cam", "கேமரா", "டிரோன்", "ட்ரோன்", "கெமரா"],
@@ -111,28 +111,38 @@ INTENT_RULES = {
         (_R(r"ஆஃபர்|தள்ளுபடி|டிஸ்கவுண்ட்"), 5),
     ],
     "greeting": [
-        (_R(r"^\s*(?:hi+|hello+|hey+|hola|vanakkam|வணக்கம்|good (?:morning|afternoon|evening)|bro|machan|namaste)(?:\s+(?:there|bot|assistant|bro))?\W*$"), 3)
+        (_R(r"^\s*(?:hi+|hai+|hello+|hlo+|hey+|hola|vanakkam|வணக்கம்|good (?:morning|afternoon|evening)|gm|ga|ge|bro|machan|machi|namaste)(?:\s+(?:there|bot|assistant|bro|sir|mam|machi|machan|friend))?\W*$"), 3)
+    ],
+    "thanks": [
+        (_R(r"^\s*(?:thanks?|thank\s*you|thx|tysm|nandri|romba\s*nandri|super|awesome|nice|great|நன்றி|ரொம்ப\s*நன்றி)(?:\s+(?:so\s+much|a\s+lot|bro|assistant|bot))?\W*$"), 4)
+    ],
+    "goodbye": [
+        (_R(r"^\s*(?:bye+|goodbye|good\s*night|see\s*you|take\s*care|tata|poitu\s*varen|பை|போயிட்டு\s*வரேன்)(?:\s+(?:bro|bot|assistant))?\W*$"), 4)
+    ],
+    "smalltalk": [
+        (_R(r"\b(how\s+are\s+you|how\s*r\s*u|how\s+do\s+you\s+do|epdi\s+iruka|epdi\s+irukeenga|eppadi\s+irukka|eppadi\s+irukeenga|what(?:'s|\s+is)\s+your\s+name|who\s+are\s+you|un\s+peyar\s+enna|nee\s+yaaru|are\s+you\s+(?:a\s+bot|ai|human|real)|good\s+night)\b"), 4),
+        (_R(r"எப்படி\s*இருக்க|உன்\s*பெயர்\s*என்ன|நீ\s*யார்"), 4),
     ],
     "ask_faq": [
         (_R(r"\b(security\s*deposit|deposit|advance\s*panam|advance|token\s*amount)\b"), 4),
-        (_R(r"\b(document|documents|id\s*proof|kyc|identity|verification|aadhar|pan\s*card|driving\s*licen[sc]e)\b"), 4),
+        (_R(r"\b(document|documents|id\s*proof|kyc|identity|verification|aadhar|aadhaar|pan\s*card|driving\s*licen[sc]e|passport)\b"), 4),
         (_R(r"\b(return\s*guarantee|theft|non\s*return|safe|100%\s*return|thiruttu|thiruda|safety|security\s*system)\b"), 4),
         (_R(r"\b(return\s*aaguma|return\s*panla\s*na|namburathu|epdi\s*namburathu|fraud|cheat|police|fir|agreement)\b"), 4),
-        (_R(r"\b(delivery|shipping|pickup|pick\s*up|doorstep|courier|transport)\b"), 4),
+        (_R(r"\b(delivery|deliver|shipping|pickup|pick\s*up|doorstep|courier|transport)\b"), 4),
         (_R(r"\b(damage|break|broken|scratch|repair|insurance|warranty|liquid\s*spill)\b"), 4),
         (_R(r"\b(payment|upi|gpay|phonepe|paytm|cash\s*on\s*delivery|cod|credit\s*card|debit\s*card)\b"), 4),
-        (_R(r"\b(how\s+to\s+book|booking\s+process|steps\s+to\s+rent|rental\s+process|epdi\s*book\s*panrathu)\b"), 4),
+        (_R(r"\b(how\s+to\s+book|booking\s+process|steps\s+to\s+rent|rental\s+process|epdi\s*book\s*panrathu|epdi\s*rent)\b"), 4),
         (_R(r"\b(cancellation\s*policy|refund\s*policy|refund\s*kedaikuma|cancel\s*panlama)\b"), 4),
-        (_R(r"\b(extend|extension|duration|min\s*days|max\s*days|how\s*many\s*days|dates\s*extend)\b"), 4),
-        (_R(r"\b(contact|support|phone\s*number|email|call|helpdesk|office|store\s*location)\b"), 4),
-        (_R(r"\b(deposit\s*irukka|id\s*thevaya|documents\s*enna|enna\s*id|delivery\s*irukka|delivery\s*charge)\b"), 4),
+        (_R(r"\b(extend|extension|duration|min\s*days|max\s*days|how\s*many\s*days|dates\s*extend|late\s*fee|penalty|fine|how\s+to\s+return|return\s*process)\b"), 4),
+        (_R(r"\b(contact|support|phone\s*number|email|call|helpdesk|office|store\s*location|address|chennai|bengaluru|bangalore|hyderabad|mumbai|branch|location|timings?|working\s*hours|open)\b"), 4),
+        (_R(r"\b(deposit\s*irukka|id\s*thevaya|documents\s*enna|enna\s*id|delivery\s*irukka|delivery\s*charge|enga\s*iruku|enga\s*irukku)\b"), 4),
     ],
     "ask_item": [
-        (_R(r"\b(how\s+much\s+(?:is|does|for)|what\s+is\s+the\s+price|price\s+of|rate\s+of|cost\s+of)\b"), 3),
-        (_R(r"\b(specs?\b|specifications?|features?|details\s+of|ram\s+of|display\s+of)\b"), 3),
+        (_R(r"\b(how\s+much\s+(?:is|does|for)|what\s+is\s+the\s+price|price\s+of|rate\s+of|cost\s+of|price|rate|cost)\b"), 3),
+        (_R(r"\b(specs?\b|specifications?|features?|details\s+of|ram\s+of|display\s+of|about|explain)\b"), 3),
         (_R(r"\b(evlo|evalo|evalavu|rate\s*enna|price\s*enna|specs\s*enna|irukka|iruka|vila|vilai|rent\s*evlo|cost\s*evlo)\b"), 3),
         (_R(r"\b(is\s+(?:it|there)\s+available|do\s+you\s+have|in\s+stock|kedaikuma)\b"), 2),
-        (_R(r"விலை|மதிப்பு|விவரங்கள்"), 3),
+        (_R(r"விலை|மதிப்பு|விவரங்கள்|இருக்கா"), 3),
     ],
     "manual_booking": [
         (_R(r"\b(manual\s*booking|manually|manual\s*ah|manual\s*form|wizard)\b"), 4),
@@ -229,7 +239,8 @@ def extract_entities(text, brands=(), today=None):
         ent["days"] = d["days"]
 
     # "Show all" / "Available list" detection
-    if re.search(r"\b(all|available\s*list|full\s*list|everything|list\s*all|show\s*all|ellam|ellathaiyum|irukura\s*ellam|எல்லாம்|முழு|அனைத்தும்)\b", low):
+    if re.search(r"\b(all|available\s*list|full\s*list|everything|list\s*all|show\s*all|ellam|ella|ellathaiyum|irukura\s*ellam)\b", low) or \
+       any(t in low for t in ("எல்லா", "முழு", "அனைத்து")):
         ent["show_all"] = True
 
     # Option selection
@@ -245,7 +256,8 @@ def extract_entities(text, brands=(), today=None):
         ent["prefer"] = "cheapest"
     elif re.search(r"\b(best|top[- ]rated|highest rated|premium|most powerful|recommended)\b", low):
         ent["prefer"] = "best"
-    if re.search(r"\?|^(?:what|how|why|when|where|which|can|could|is|are|do|does|tell\s+me|show\s+me|evlo|evalo|enna|epdi|irukka|iruka)\b", low.strip()):
+    if re.search(r"\?|^(?:what|how|why|when|where|which|can|could|is|are|do|does|tell\s+me|explain|describe|show\s+me|evlo|evalo|enna|epdi|irukka|iruka)\b", low.strip()) or \
+       any(t in low for t in ("என்ன", "எப்படி", "எவ்வளவு", "எங்க", "இருக்கா")):
         ent["is_question"] = True
     return ent
 
@@ -281,13 +293,19 @@ def detect_language(text):
         return "ta"
     low = text.lower()
     tanglish_markers = {
-        "venum", "venuma", "iruka", "irukka", "irukku", "kedaikuma", "kedakuma", "panrathu", "panna", "pannanum",
-        "sollu", "sollunga", "evlo", "evalo", "enna", "epdi", "romba", "kudukka", "eduka", "kudu", "vachuko",
-        "nalla", "kudunga", "illana", "keta", "varanum", "neraiya", "parunga", "vaadagai", "vaadagaiku",
-        "thanglish", "varuma", "pesunalum", "keka", "matingala", "aprom", "than", "podu", "eppadi", "ethula"
+        "vanakkam", "nandri", "venum", "venuma", "iruka", "irukka", "irukku", "iruku", "kedaikuma", "kedakuma",
+        "panrathu", "pandrathu", "panna", "pannu", "pannanum", "pannunga", "panni",
+        "sollu", "sollunga", "evlo", "evalo", "evalavu", "enna", "epdi", "eppadi", "eppo", "enga",
+        "yaaru", "yaru", "ethu", "edhu", "romba", "kudukka", "eduka", "kudu", "vachuko",
+        "nalla", "kudunga", "illana", "keta", "ketaalum", "ketalum", "varanum", "neraiya", "parunga",
+        "vaadagai", "vaadagaiku", "vadagaiku", "thanglish", "varuma", "varum", "pesunalum",
+        "keka", "matingala", "aprom", "podu", "ethula", "vila", "vilai", "kaatu", "kaattu",
+        "ellam", "ella", "ellathaiyum", "oru", "rendu", "moonu", "naal", "naatkal", "vaaram",
+        "iniku", "naalai", "naalaikku", "sari", "seri", "aama", "illa", "illai", "vendam",
+        "theriyuma", "mudiyuma", "theriyala", "puriyala", "machi", "machan", "poitu", "varen"
     }
     words = set(re.findall(r"[a-z]+", low))
-    if words & tanglish_markers or any(p in low for p in (" ku", " la", " ah", " laum")):
+    if words & tanglish_markers:
         return "tanglish"
     return "en"
 

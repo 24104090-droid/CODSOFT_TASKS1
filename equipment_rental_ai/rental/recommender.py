@@ -64,7 +64,7 @@ class Recommender:
 
     def card(self, it, free, nd, why=None):
         d = {k: it[k] for k in ("id", "name", "brand", "category", "price_per_day", "rating", "tags", "specs")}
-        d.update(available=free, days=nd, total=it["price_per_day"] * nd if nd else None, reasons=why or [])
+        d.update(image=it.get("image", ""), available=free, days=nd, total=it["price_per_day"] * nd if nd else None, reasons=why or [])
         return d
 
     # -- public API --------------------------------------------------------------

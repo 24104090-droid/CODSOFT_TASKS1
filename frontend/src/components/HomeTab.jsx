@@ -212,7 +212,7 @@ export default function HomeTab({
                   <Icon size={24} className="category-icon" />
                 </div>
                 <div className="category-details">
-                  <h3 className="category-title">{cat.name}</h3>
+                  <h3 className="category-title">{cat.label || cat.name}</h3>
                   <span className="category-count">10+ Models Available</span>
                 </div>
                 <ArrowRight size={16} className="category-arrow" />
@@ -247,7 +247,7 @@ export default function HomeTab({
                 onClick={() => setActiveCategoryFilter(c.id)}
                 className={`filter-pill-btn ${activeCategoryFilter === c.id ? 'active' : ''}`}
               >
-                {c.name}
+                {c.label || c.name}
               </button>
             ))}
           </div>
@@ -353,16 +353,16 @@ export default function HomeTab({
 
           <div className="promo-codes-row">
             <div className="promo-code-card">
-              <span className="code-text">WELCOME500</span>
-              <span className="code-benefit">Flat ₹500 OFF on 1st Order</span>
+              <span className="code-text">FIRSTRENT</span>
+              <span className="code-benefit">Flat 15% OFF (up to ₹1,000)</span>
             </div>
             <div className="promo-code-card">
-              <span className="code-text">PROCREATOR</span>
-              <span className="code-benefit">15% OFF for Cameras & Audio</span>
+              <span className="code-text">WEEKEND20</span>
+              <span className="code-benefit">20% OFF on 2+ Days Rental</span>
             </div>
             <div className="promo-code-card">
-              <span className="code-text">LONGTERM25</span>
-              <span className="code-benefit">25% OFF on 7+ Days Rental</span>
+              <span className="code-text">LONGSTAY25</span>
+              <span className="code-benefit">25% OFF on 5+ Days Rental</span>
             </div>
           </div>
         </div>

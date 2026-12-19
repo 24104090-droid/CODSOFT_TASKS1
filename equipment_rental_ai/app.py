@@ -56,7 +56,7 @@ def create_app(db_path=None):
 
 
     # ---------------- AI chatbot ----------------
-    @app.post("/api/chat")
+    @app.post("/api/chat", strict_slashes=False)
     def chat():
         body = request.get_json(silent=True) or {}
         text = (body.get("message") or "").strip()
@@ -66,7 +66,11 @@ def create_app(db_path=None):
         if len(sessions) > 1000:
             sessions.pop(next(iter(sessions)))
         s = sessions.setdefault(sid, Session())
-        out = bot.handle(s, text[:500])
+        try:
+            out = bot.handle(s, text[:500])
+        except Exception as exc:
+            app.logger.exception("Chat handler error")
+            return err(f"Chatbot internal error: {exc}", 500)
         out["session_id"] = sid
         return jsonify(out)
 

@@ -30,6 +30,7 @@ export default function App() {
   const [catalogSearchQuery, setCatalogSearchQuery] = useState('');
   const [catalogCategoryFilter, setCatalogCategoryFilter] = useState('');
   const [trackingBookingId, setTrackingBookingId] = useState('');
+  const [pendingChatPrompt, setPendingChatPrompt] = useState(null);
 
   // Authentication State (defaults to Guest exploration allowed so Home & Dashboard always load!)
   const [currentUser, setCurrentUser] = useState(() => {
@@ -116,28 +117,18 @@ export default function App() {
 
   const handleAskAiAboutItem = (item) => {
     setActiveTab('chat');
-    setTimeout(() => {
-      const input = document.getElementById('chat-user-input');
-      const sendBtn = document.getElementById('chat-send-btn');
-      if (input) {
-        input.value = `Tell me about ${item.name} specifications and pricing`;
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-        if (sendBtn) sendBtn.click();
-      }
-    }, 150);
+    setPendingChatPrompt({
+      id: Date.now() + Math.random(),
+      text: `Tell me about ${item.name} specifications and pricing`
+    });
   };
 
   const handleAskAiAboutTopic = (topic) => {
     setActiveTab('chat');
-    setTimeout(() => {
-      const input = document.getElementById('chat-user-input');
-      const sendBtn = document.getElementById('chat-send-btn');
-      if (input) {
-        input.value = `Can you explain ${topic}?`;
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-        if (sendBtn) sendBtn.click();
-      }
-    }, 150);
+    setPendingChatPrompt({
+      id: Date.now() + Math.random(),
+      text: `Can you explain ${topic}?`
+    });
   };
 
   const handleViewMyBookings = () => {
@@ -217,6 +208,8 @@ export default function App() {
             onOpenManualBooking={() => setActiveTab('wizard')}
             resetCounter={resetCounter}
             currentUser={currentUser}
+            pendingPrompt={pendingChatPrompt}
+            onConsumePendingPrompt={() => setPendingChatPrompt(null)}
           />
         </div>
 

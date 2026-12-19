@@ -4,7 +4,10 @@ from datetime import date, timedelta, datetime
 from .nlp import parse, EMAIL_RE, PHONE_RE
 from .recommender import inr
 from .service import MAX_DAYS
-from .knowledge import match_faq, find_item_in_text, answer_item_inquiry, check_unsupported_item
+from .knowledge import (
+    match_faq, find_item_in_text, answer_item_inquiry,
+    check_unsupported_item, search_catalog_fuzzy, answer_general_query
+)
 from .offers import get_all_offers
 from .ai_llm import call_gemini_llm
 
@@ -118,10 +121,18 @@ class Assistant:
                            "• Click **'Cancel & Refund'** in the **Bookings History** panel on the left side of this chat, or reply with your **Booking ID** (e.g. *BK123456*).",
                            quick=["My bookings", "Check FAQ"])
 
-        if e.get("booking_id") and intent in ("check_booking", "fallback"):
-            return self._booking_status(e["booking_id"])
+        if e.get("booking_id") and intent in ("check_booking", "fallback") or (
+            e.get("booking_id") and re.search(r"\b(pickup|return|schedule|status|track|details|extend|info)\b", text.lower())
+        ):
+            return self._booking_status(e["booking_id"], pickup_note=bool(re.search(r"\b(pickup|return|schedule)\b", text.lower())))
         if intent == "check_booking" and not e.get("booking_id"):
-            return self._r("📋 You can view your complete booking history right here in the **Bookings History** panel on the left side of this chat!\n\nOr provide your specific **Booking ID** (e.g. *BK123456*) to check its real-time status.",
+            if lang == "ta":
+                return self._r("📋 உங்கள் அனைத்து முன்பதிவுகளையும் இந்த சாட்டின் பக்கத்தில் உள்ள **Bookings History** பகுதியில் பார்க்கலாம்!\n\nஅல்லது உங்கள் **Booking ID**-ஐ (எ.கா: *BK123456*) அனுப்பினால் நேரடி நிலையைச் சொல்கிறேன்.",
+                               quick=["Laptops", "Cameras", "Offers"])
+            if lang == "tanglish":
+                return self._r("📋 Ungaloda ella bookings-aiyum indha chat side-la irukura **Bookings History** panel-la paakkalam!\n\nIllana **Booking ID** (e.g. *BK123456*) send pannunga, live status solliduven.",
+                               quick=["Laptops", "Cameras", "Offers"])
+            return self._r("📋 You can view your complete booking history right here in the **Bookings History** panel on the side of this chat!\n\nOr provide your specific **Booking ID** (e.g. *BK123456*) to check its real-time status.",
                            quick=["Laptops", "Cameras", "Offers"])
 
         if intent == "manual_booking":
@@ -175,7 +186,7 @@ class Assistant:
                 )
             return self._r(msg, quick=self._cat_quick())
 
-        if intent == "greeting" and s.stage == "idle":
+        if intent == "greeting" and s.stage != "awaiting_details":
             if lang == "ta":
                 msg = ("வணக்கம்! 👋 நான் உங்கள் AI வாடகை உதவியாளர். உங்களுக்கு இன்று நான் எப்படி உதவ முடியும்?\n\n"
                        "நீங்கள் என்னிடம் *“செக்யூரிட்டி டெபாசிட் எவ்வளவு?”*, *“மேக்புக் ஏர் எம்2 விலை என்ன?”*, "
@@ -188,10 +199,31 @@ class Assistant:
                        "Direct form venumna **'🖱️ Open Manual Booking'** click pannunga!")
             else:
                 msg = ("Hi! 👋 I'm your AI Rental Assistant. How can I help you today?\n\n"
-                       "You can ask me questions like *“What is the security deposit?”*, *“MacBook Air M2 rate evlo?”*, "
+                       "You can ask me questions like *“What is the security deposit?”*, *“MacBook Air M2 rate?”*, "
                        "or tell me what to book: *“I need a laptop for 3 days for coding”*.\n\n"
                        "Prefer a form? Click **'🖱️ Open Manual Booking'** anytime!")
-            return self._r(msg, quick=["🖱️ Open Manual Booking"] + self._cat_quick() + ["Security deposit?", "Required documents?"])
+            return self._r(msg, quick=["🖱️ Open Manual Booking"] + self._cat_quick() + ["Security deposit?", "Active offers?"])
+
+        if intent == "thanks" and s.stage != "awaiting_details":
+            if lang == "ta":
+                return self._r("மகிழ்ச்சி! 😊 வேறு ஏதேனும் உதவி, விலை விவரம் அல்லது முன்பதிவு வேண்டுமா?", quick=self._cat_quick() + ["Active offers?"])
+            if lang == "tanglish":
+                return self._r("You're welcome! 😊 Vera ethavathu equipment, rate, illana booking help venuma?", quick=self._cat_quick() + ["Active offers?"])
+            return self._r("You're welcome! 😊 Let me know if you'd like to browse, compare, or book anything else.", quick=self._cat_quick() + ["Active offers?"])
+
+        if intent == "goodbye" and s.stage != "awaiting_details":
+            if lang == "ta":
+                return self._r("போயிட்டு வாருங்கள்! 👋 எப்போது வேண்டுமானாலும் EquipAI-க்கு வாங்க. நல்ல நாள் அமையட்டும்!")
+            if lang == "tanglish":
+                return self._r("Bye! 👋 Eppo gear rent panna venumnalum thirumbi vaanga. Have a great day!")
+            return self._r("Goodbye! 👋 Come back anytime you need gear. Have a great day!")
+
+        if intent == "smalltalk" and s.stage != "awaiting_details":
+            if lang == "ta":
+                return self._r("நான் நலமாக இருக்கிறேன்! 😊 நான் **EquipAI வாடகை உதவியாளர்** — தமிழ், Tanglish மற்றும் English-ல் உங்களுக்கு உதவ தயாராக இருக்கிறேன்.\n\nசாதனங்கள் தேட, விலை பார்க்க, சலுகைகள் அறிய அல்லது உடனே புக் செய்ய என்னிடம் கேளுங்கள்!", quick=self._cat_quick() + ["Active offers?", "How to book?"])
+            if lang == "tanglish":
+                return self._r("Naan nalla irukken! 😊 Naan **EquipAI Rental Assistant** — Tamil, Tanglish & English-la ungalukku help panna ready-ah irukken.\n\nLaptops, Cameras, Drones, Gaming gear rate, offers & booking ellam en kitta kekalam!", quick=self._cat_quick() + ["Active offers?", "How to book?"])
+            return self._r("I'm doing great, thanks for asking! 😊 I'm **EquipAI Assistant** — here to help you find, compare, and book 62+ tech & creator rentals in English, Tamil, or Tanglish. What would you like to explore?", quick=self._cat_quick() + ["Active offers?", "How to book?"])
 
         # Check for Policy / FAQ questions (e.g., deposit, documents, delivery, damage, cancellation, payment, how to book)
         faq = match_faq(text)
@@ -235,13 +267,36 @@ class Assistant:
 
         # Check for item-specific questions or direct inquiries
         matched_item = find_item_in_text(text, self.cat)
-        if matched_item and (e.get("is_question") or intent in ("ask_item", "help")):
-            item_ans = answer_item_inquiry(matched_item, text)
+        asks_item_info = bool(re.search(r"\b(price|rate|cost|spec|specs|specification|features?|details?|about|explain|available|stock|evlo|evalo|vila|vilai|irukka|iruka)\b", text.lower()))
+        if matched_item and (e.get("is_question") or intent in ("ask_item", "help") or (intent == "search_equipment" and asks_item_info and not e.get("show_all"))):
+            item_ans = answer_item_inquiry(matched_item, text, lang)
             card = self.rec.card(matched_item, self.cat.units_free(matched_item), s.days)
             s.results = [card]
             s.selected = card
             s.stage = "awaiting_dates" if not (s.start and s.end) else "awaiting_details"
             return self._r(item_ans, cards=[card], quick=["Book this now", "Tomorrow for 3 days", "This weekend"])
+
+        # Handle standalone confirm/deny/compare in idle stage gracefully
+        if s.stage == "idle" and intent == "confirm" and not e.get("category") and not matched_item:
+            if lang == "ta":
+                return self._r("சரி! 👍 எந்த சாதனம் வேண்டும் அல்லது என்ன உதவி வேண்டும் என்று சொல்லுங்கள்:", quick=self._cat_quick() + ["Active offers?"])
+            if lang == "tanglish":
+                return self._r("Sari! 👍 Endha equipment venum illana enna help venum nu sollunga:", quick=self._cat_quick() + ["Active offers?"])
+            return self._r("Awesome! 👍 Which equipment would you like to browse, compare, or book?", quick=self._cat_quick() + ["Active offers?"])
+
+        if s.stage == "idle" and intent == "deny" and not e.get("category") and not matched_item:
+            if lang == "ta":
+                return self._r("சரி, பிரச்சினை இல்லை! வேறு ஏதேனும் உதவி வேண்டுமா?", quick=self._cat_quick() + ["Active offers?"])
+            if lang == "tanglish":
+                return self._r("Okay, no problem! Vera ethavathu help venuma?", quick=self._cat_quick() + ["Active offers?"])
+            return self._r("No problem! Let me know whenever you need anything else.", quick=self._cat_quick() + ["Active offers?"])
+
+        if s.stage == "idle" and intent == "compare" and not s.results and not e.get("category"):
+            if lang == "ta":
+                return self._r("ஒப்பிட முதலில் ஒரு பிரிவைத் தேர்வு செய்யுங்கள் (எ.கா: *“Laptops”* அல்லது *“Cameras”*):", quick=self._cat_quick())
+            if lang == "tanglish":
+                return self._r("Compare panna first oru category select pannunga (e.g. *“Laptops”* illana *“Cameras”*):", quick=self._cat_quick())
+            return self._r("First tell me which category you'd like to compare (e.g. *“Laptops”* or *“Cameras”*) and I'll build a side-by-side table!", quick=self._cat_quick())
 
         # Direct 1-shot booking when item and booking intent are present
         if intent == "book_equipment" and matched_item:
@@ -285,8 +340,16 @@ class Assistant:
                 s.selected = picked
                 self._apply_dates(s, e, today)
                 return self._after_selection(s, today)
-            if not self._is_new_search(e) and (e.get("start") or e.get("days")):
-                self._apply_dates(s, e, today)
+            if not self._is_new_search(e):
+                if e.get("start") or e.get("days"):
+                    self._apply_dates(s, e, today)
+                else:
+                    llm_reply = call_gemini_llm(text, self.cat.items)
+                    if llm_reply:
+                        return self._r(llm_reply, quick=self._cat_quick())
+                    if intent == "fallback":
+                        return self._r(answer_general_query(text, self.cat, lang),
+                                       quick=[f"Option {i}" for i in range(1, min(len(s.results), 3) + 1)] + ["Compare", "Active offers?"])
         return self._search(s, text, e, today)
 
     @staticmethod
@@ -333,29 +396,34 @@ class Assistant:
         err = self._apply_dates(s, e, today)
         f = s.filters
         if not f.get("category"):
+            lang = getattr(s, "last_language", "en")
             # 1. Try Gemini LLM for real-time natural language human understanding
             llm_reply = call_gemini_llm(text, self.cat.items)
             if llm_reply:
                 return self._r(llm_reply, quick=self._cat_quick())
 
-            # 2. Check if user asked for an unstocked/unknown specific item
-            low_t = text.lower()
-            inquiry_words = {"iruka", "irukka", "kedaikuma", "kedakuma", "available", "rent", "venum", "rate", "evlo", "cost", "price"}
-            if any(w in low_t for w in inquiry_words) and len(low_t.split()) <= 8:
-                return self._r(
-                    "❌ **Item Not Available in our Current Catalog**\n\n"
-                    "We currently do not stock that specific model. We offer 60+ verified high-performance items in these categories:\n\n"
-                    "• 💻 **Laptops** (MacBook M3, Dell XPS, ROG Zephyrus, ThinkPad)\n"
-                    "• 📸 **Cameras & Drones** (Sony FX3, A7 IV, Canon R5, DJI Mini 4 Pro, GoPro 12)\n"
-                    "• 🎮 **Gaming & VR** (PS5, Xbox, Quest 3, Apple Vision Pro, Steam Deck)\n"
-                    "• 🎤 **Studio Audio & Mics** (Rode Wireless PRO, DJI Mic 2, Shure SM7B)\n"
-                    "• 📱 **Smartphones & iPads** (iPhone 15 Pro Max, iPad Pro M2)\n"
-                    "• 📽️ **4K Projectors & Bose Headphones**\n\n"
-                    "👉 Which equipment would you like to explore?",
-                    quick=self._cat_quick()
-                )
+            # 2. Smart fuzzy catalog search across names, brands, tags & specs
+            fuzzy_hits = search_catalog_fuzzy(text, self.cat, limit=3)
+            if fuzzy_hits:
+                cards = [self.rec.card(it, self.cat.units_free(it, s.start.isoformat() if s.start else None, s.end.isoformat() if s.end else None), s.days) for it in fuzzy_hits]
+                s.results, s.stage = cards, "awaiting_selection"
+                if lang == "ta":
+                    lines = ["உங்கள் கேள்விக்கு பொருந்தும் சிறந்த சாதனங்கள் இதோ:"]
+                elif lang == "tanglish":
+                    lines = ["Neenga kettathuku match aagura options idho:"]
+                else:
+                    lines = ["Here are the closest matches I found in our catalog:"]
+                for i, c in enumerate(cards, 1):
+                    lines.append(f"**{i}. {c['name']}** — {inr(c['price_per_day'])}/day · ({c.get('available', 1)} available)")
+                lines.append("\nReply **1, 2, 3** to book, or ask for specs/pricing!")
+                return self._r("\n".join(lines), cards=cards,
+                               quick=[f"Option {i}" for i in range(1, len(cards) + 1)] + ["Compare"])
 
-            return self._r((err + " " if err else "") + "Sure! Which type of equipment do you need?", quick=self._cat_quick())
+            # 3. General intelligent fallback (never a dead-end generic reply!)
+            reply_txt = answer_general_query(text, self.cat, lang)
+            if err:
+                reply_txt = err + "\n\n" + reply_txt
+            return self._r(reply_txt, quick=self._cat_quick() + ["Active offers?", "Security deposit?"])
 
         res = self.rec.recommend(f, s.start, s.end, s.days)
         label = self.cat.label(f["category"]).lower()
@@ -555,7 +623,8 @@ class Assistant:
             first_w = words[0].lower() if words else ""
             q_words = {"what", "how", "why", "when", "where", "can", "could", "is", "are", "do", "does",
                        "deposit", "cancel", "refund", "delivery", "price", "rate", "cost", "evlo", "evalo",
-                       "enna", "epdi", "irukka", "iruka", "help", "yes", "no"}
+                       "enna", "epdi", "irukka", "iruka", "help", "yes", "no", "hi", "hello", "hey",
+                       "vanakkam", "thanks", "thank", "ok", "okay", "sari", "seri", "bye"}
             if len(rest) >= 2 and first_w not in q_words and "?" not in text and not (e.get("email") and not rest):
                 c["name"] = " ".join(words).title()
         if "name" not in c:
@@ -744,9 +813,14 @@ class Assistant:
                        f"({b['days']} days) · **{inr(b['total'])}**\n🛡️ DigiLocker Aadhaar KYC verified & Legal Lease E-Signed under IPC 405/406. A confirmation will be sent to {b['email']}. Anything else?",
                        booking=b, quick=self._cat_quick())
 
-    def _booking_status(self, bid):
+    def _booking_status(self, bid, pickup_note=False):
         b = self.db.get(bid)
         if not b:
-            return self._r(f"I couldn't find booking {bid}.")
-        return self._r(f"Booking **{b['id']}** — {b['item_name']}, {b['start_date']} → {b['end_date']}, "
-                       f"{inr(b['total'])}. Status: **{b['status']}**.", booking=b)
+            return self._r(f"I couldn't find booking **{bid}**. Please check the Booking Reference ID in the **Bookings History** panel on the side.",
+                           quick=["Laptops", "Cameras", "Active offers?"])
+        msg = (f"Booking **{b['id']}** — {b['item_name']}, {b['start_date']} → {b['end_date']}, "
+               f"{inr(b['total'])}. Status: **{b['status']}**.")
+        if pickup_note:
+            msg += ("\n\n🚚 **Pickup & Return:** Our courier agent can be scheduled for doorstep pickup on your end date "
+                    f"(**{b['end_date']}**). Need more time? You can also click **+3d Extend** in **Bookings History**!")
+        return self._r(msg, booking=b, quick=["Check FAQ", "Laptops", "Cameras"])

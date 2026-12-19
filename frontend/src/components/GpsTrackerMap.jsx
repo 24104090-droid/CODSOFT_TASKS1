@@ -90,6 +90,17 @@ export default function GpsTrackerMap({ booking, isCompact = false }) {
 
   const currentWpIndex = isDelivered ? 4 : (isInTransit ? Math.min(simStep + 1, 3) : 0);
   const currentWp = waypoints[currentWpIndex];
+  const courier = gpsData?.courier || {
+    name: 'Karthik Sundaram',
+    phone: '+91 98402 18940',
+    vehicle: 'Electric Van #TN-09-EV-3184',
+    rating: 4.95
+  };
+  const etaLabel = isDelivered ? 'Completed' : (gpsData?.eta || (isInTransit ? '18 - 24 Mins' : 'Dispatches 2h'));
+  const distLabel = isDelivered ? 'Delivered successfully' : `Remaining Distance: ${gpsData?.distance_remaining || '3.8 km'}`;
+  const destZone = gpsData?.destination?.zone || 'Customer Doorstep';
+  const satCount = gpsData?.current_location?.satellite_count || 14;
+  const speedKmh = gpsData?.current_location?.speed_kmh || 38;
 
   return (
     <div className={`gps-tracking-panel glass-card animate-fade-in ${isCompact ? 'compact' : ''}`}>
@@ -207,7 +218,7 @@ export default function GpsTrackerMap({ booking, isCompact = false }) {
           </div>
           <div className="pin-popup right">
             <span className="pin-label">Delivery Address</span>
-            <span className="pin-sub">Customer Doorstep</span>
+            <span className="pin-sub">{destZone}</span>
           </div>
         </div>
 
@@ -227,13 +238,13 @@ export default function GpsTrackerMap({ booking, isCompact = false }) {
           <div className="vehicle-info-card animate-fade-in">
             <div className="flex items-center gap-1.5 font-bold text-xs text-white">
               <span className="status-live-dot"></span>
-              <span>TN-09-EV-3184</span>
+              <span>{courier.vehicle.replace(/^.*#/, '')}</span>
             </div>
             <div className="text-[10px] text-cyan-300 font-mono">
               {currentWp.lat.toFixed(4)}°N, {currentWp.lng.toFixed(4)}°E
             </div>
             <div className="text-[10px] text-slate-300">
-              {isInTransit ? 'Speed: 38 km/h • On Route' : (isDelivered ? 'Parked at Doorstep' : 'At Logistics Dock')}
+              {isInTransit ? `Speed: ${speedKmh} km/h • On Route` : (isDelivered ? 'Parked at Doorstep' : 'At Logistics Dock')}
             </div>
           </div>
         </div>
@@ -250,7 +261,7 @@ export default function GpsTrackerMap({ booking, isCompact = false }) {
               Lat: {currentWp.lat.toFixed(4)}°N, Lng: {currentWp.lng.toFixed(4)}°E
             </span>
             <span className="text-white/40">•</span>
-            <span className="text-emerald-400 font-bold">14 Satellites Locked</span>
+            <span className="text-emerald-400 font-bold">{satCount} Satellites Locked</span>
           </div>
 
           <button
@@ -274,10 +285,10 @@ export default function GpsTrackerMap({ booking, isCompact = false }) {
             <span>Estimated Arrival (ETA)</span>
           </div>
           <div className="telemetry-val text-cyan-400">
-            {isDelivered ? 'Completed' : (isInTransit ? '18 - 24 Mins' : 'Dispatches 2h')}
+            {etaLabel}
           </div>
           <div className="telemetry-sub">
-            {isDelivered ? 'Delivered successfully' : 'Remaining Distance: 3.8 km'}
+            {distLabel}
           </div>
         </div>
 
@@ -288,12 +299,12 @@ export default function GpsTrackerMap({ booking, isCompact = false }) {
             <span>Delivery Custodian</span>
           </div>
           <div className="telemetry-val text-white">
-            Karthik Sundaram <span className="text-amber-400 text-xs font-normal">★ 4.95</span>
+            {courier.name} <span className="text-amber-400 text-xs font-normal">★ {courier.rating}</span>
           </div>
           <div className="telemetry-sub flex items-center justify-between">
-            <span>Electric Van #TN-09-EV-3184</span>
+            <span>{courier.vehicle}</span>
             <a
-              href="tel:+919840218940"
+              href={`tel:${courier.phone.replace(/\s+/g, '')}`}
               className="text-cyan-400 hover:underline flex items-center gap-1 font-bold text-xs"
             >
               <Phone size={11} /> Call

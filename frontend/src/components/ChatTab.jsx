@@ -18,7 +18,9 @@ export default function ChatTab({
   onSelectEquipmentForWizard,
   onOpenManualBooking,
   resetCounter,
-  currentUser
+  currentUser,
+  pendingPrompt,
+  onConsumePendingPrompt
 }) {
   const [messages, setMessages] = useState(() => {
     try {
@@ -295,10 +297,15 @@ export default function ChatTab({
         window.dispatchEvent(new CustomEvent('equipai_booking_updated', { detail: { booking: res.booking } }));
       }
     } catch (err) {
+      const rawMsg = err.message || '';
+      const is404 = rawMsg.includes('404');
+      const hint = is404
+        ? 'API endpoint `/api/chat` not found (HTTP 404). Make sure the **EquipAI Flask backend** (`python app.py`) is running on port **5000** (not another app) and refresh.'
+        : (rawMsg || 'Failed to connect to assistant. Make sure Flask backend is running on port 5000.');
       const errorMsg = {
         id: 'err_' + Date.now(),
         sender: 'bot',
-        text: `⚠️ **Error:** ${err.message || 'Failed to connect to assistant. Make sure Flask backend is running on port 5000.'}`,
+        text: `⚠️ **Error:** ${hint}`,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         isError: true
       };
@@ -315,6 +322,14 @@ export default function ChatTab({
     setTimeout(() => setCopiedId(null), 2000);
   };
 
+  // Consume cross-tab "Ask AI" prompts reliably via React state (no DOM hacks)
+  useEffect(() => {
+    if (pendingPrompt && pendingPrompt.text) {
+      handleSend(pendingPrompt.text);
+      if (onConsumePendingPrompt) onConsumePendingPrompt();
+    }
+  }, [pendingPrompt?.id]);
+
   // Helper to parse simple markdown to clean HTML
   const formatMarkdown = (content) => {
     if (!content) return '';
@@ -323,11 +338,12 @@ export default function ChatTab({
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;');
 
+    html = html.replace(/`([^`]+)`/g, '<code style="background:rgba(255,255,255,0.1);padding:1px 5px;border-radius:4px;font-family:monospace;font-size:0.9em">$1</code>');
     html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
-    html = html.replace(/(^|\s)_(.+?)_(?=\s|$|[.,])/g, '$1<em>$2</em>');
+    html = html.replace(/(^|\s)_(.+?)_(?=\s|$|[.,!?])/g, '$1<em>$2</em>');
     html = html.replace(/^[•-]\s*(.+)$/gm, '<li>$1</li>');
-    html = html.replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>');
+    html = html.replace(/(?:<li>.*<\/li>\n?)+/g, (match) => `<ul>${match.replace(/\n/g, '')}</ul>`);
     html = html.replace(/\n/g, '<br />');
 
     return html;

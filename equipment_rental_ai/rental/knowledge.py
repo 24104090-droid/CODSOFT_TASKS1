@@ -168,17 +168,36 @@ FAQ_DATABASE = [
         "patterns": [
             r"\b(contact|support|phone\s*number|email|call|helpdesk|office|store\s*location|address)\b",
             r"\b(contact\s*panrathu|phone\s*number\s*enna|support\s*irukka|telfon|help\s*number)\b",
-            r"தொடர்பு|உதவி\s*எண்|தொலைபேசி|வாடிக்கையாளர்\s*சேவை",
+            r"\b(chennai|bengaluru|bangalore|hyderabad|mumbai|branch|location|timings?|working\s*hours|open|enga\s*iruku|enga\s*irukku)\b",
+            r"தொடர்பு|உதவி\s*எண்|தொலைபேசி|வாடிக்கையாளர்\s*சேவை|எங்க\s*இருக்கு|கிளை",
         ],
         "answer": (
-            "📞 **Customer Support & Store Hubs**:\n\n"
-            "• **Helpline:** +91 98765 43210 (Open 9:00 AM – 9:00 PM daily)\n"
+            "📞 **Customer Support, Locations & Timings**:\n\n"
+            "• **Helpline:** +91 98765 43210 (Open **9:00 AM – 9:00 PM**, 7 days a week)\n"
             "• **Email:** support@equipai-rentals.com\n"
             "• **WhatsApp:** +91 98765 43210\n"
-            "• **Hubs:** Available in Chennai, Bengaluru, Hyderabad, and Mumbai for quick pickup and express delivery."
+            "• **Hubs:** **Chennai** (Central Express Hub — Anna Nagar, T. Nagar, Adyar, Velachery, OMR), **Bengaluru**, **Hyderabad**, and **Mumbai** for quick pickup & 2–4h express delivery."
         ),
         "cta": "I can also help you search, compare, and book equipment right here! What would you like to see?",
         "quick": ["Browse Laptops", "Browse Cameras", "How to book?"]
+    },
+    {
+        "id": "late_fee_return",
+        "title": "Return Process & Late Fee Policy",
+        "patterns": [
+            r"\b(late\s*fee|penalty|fine|overdue|how\s+to\s+return|return\s*process|schedule\s+pickup|return\s+pickup)\b",
+            r"\b(late\s*aana|fine\s*irukka|return\s*epdi|pickup\s*eppo)\b",
+        ],
+        "answer": (
+            "📦 **Return Process & Late Fee Policy**:\n\n"
+            "• **Doorstep Pickup:** Our courier agent collects the gear from your address on your booking end date (free for orders over ₹1,500).\n"
+            "• **Grace Period:** Up to **2 hours** free grace window after scheduled return time.\n"
+            "• **Need More Time?** Extend anytime from **Track Booking** or **Bookings History** (+3 days 1-click extend) at the standard daily rate.\n"
+            "• **Late Returns:** Unapproved delays past grace period are billed at 1.25× daily rate per extra day.\n"
+            "• **Deposit Refund:** Released to your UPI within **2 hours** of safe return & AI condition scan."
+        ),
+        "cta": "Want to check an existing booking or extend a rental? Share your Booking ID (e.g. BK123456).",
+        "quick": ["Check my booking", "Extend rental?", "Security deposit?"]
     }
 ]
 
@@ -233,7 +252,10 @@ def check_unsupported_item(text):
     """Detect if the user is asking for items not in our rental catalog."""
     low = text.lower()
     for kw, label in UNSUPPORTED_ITEMS.items():
-        if re.search(rf"(?:^|\b|\s){re.escape(kw)}s?(?:$|\b|\s)", low):
+        if any(ord(c) > 127 for c in kw):
+            if kw in low:
+                return label
+        elif re.search(rf"(?:^|\b|\s){re.escape(kw)}s?(?:$|\b|\s)", low):
             return label
     return None
 
@@ -301,7 +323,7 @@ def find_item_in_text(text, catalog):
     return best_item
 
 
-def answer_item_inquiry(item, text):
+def answer_item_inquiry(item, text, lang="en"):
     """Generate a comprehensive, relevant answer about a specific equipment item."""
     t = text.lower()
     specs_list = [f"**{k}:** {v}" for k, v in item.get("specs", {}).items()]
@@ -310,11 +332,59 @@ def answer_item_inquiry(item, text):
     rate = f"₹{item['price_per_day']:,}/day"
     avail = item.get("stock", 1)
 
-    is_price_q = bool(re.search(r"\b(price|cost|rate|rent|evlo|evalo|how\s+much|charge|fee|vila|vilai)\b", t))
-    is_specs_q = bool(re.search(r"\b(specs?|specifications?|features?|ram|storage|display|sensor|resolution|processor|battery|details)\b", t))
-    is_avail_q = bool(re.search(r"\b(available|stock|irukka|iruka|units|in\s*stock|ready|kedaikuma)\b", t))
+    is_price_q = bool(re.search(r"\b(price|cost|rate|rent|evlo|evalo|evalavu|how\s+much|charge|fee|vila|vilai)\b", t)) or any(w in t for w in ("விலை", "மதிப்பு"))
+    is_specs_q = bool(re.search(r"\b(specs?|specifications?|features?|ram|storage|display|sensor|resolution|processor|battery|details)\b", t)) or "விவரம்" in t
+    is_avail_q = bool(re.search(r"\b(available|stock|irukka|iruka|units|in\s*stock|ready|kedaikuma)\b", t)) or "இருக்கா" in t
 
     lines = []
+    if lang == "ta":
+        if is_price_q:
+            lines.append(f"💰 **{item['name']}** வாடகை விலை **{rate}**.")
+            lines.append(f"• **மதிப்பீடு:** {item['rating']} ★")
+            lines.append(f"• **கையிருப்பு:** {avail} சாதனம்(கள்) தயார் நிலையில் உள்ளன")
+            lines.append(f"• **முக்கிய அம்சங்கள்:** {specs_str}")
+        elif is_specs_q:
+            lines.append(f"⚙️ **{item['name']} சிறப்பம்சங்கள்:**")
+            for k, v in item.get("specs", {}).items():
+                lines.append(f"• **{k}:** {v}")
+            lines.append(f"• **வாடகை விலை:** {rate} · **மதிப்பீடு:** {item['rating']} ★")
+            lines.append(f"• **சிறந்த பயன்பாடு:** {tags_str}")
+        elif is_avail_q:
+            lines.append(f"📦 ஆம்! **{item['name']}** தற்போது **கையிருப்பில் உள்ளது** ({avail} சாதனம்).")
+            lines.append(f"• **வாடகை விலை:** {rate} · **மதிப்பீடு:** {item['rating']} ★")
+            lines.append(f"• **சிறப்பம்சங்கள்:** {specs_str}")
+        else:
+            lines.append(f"🌟 **{item['name']}** ({item['brand']}):")
+            lines.append(f"• **வாடகை விலை:** {rate} · **மதிப்பீடு:** {item['rating']} ★")
+            lines.append(f"• **சிறப்பம்சங்கள்:** {specs_str}")
+            lines.append(f"• **சிறந்த பயன்பாடு:** {tags_str}")
+        lines.append(f"\n👉 **{item['name']}** புக் செய்ய விரும்பினால் தேதியைச் சொல்லுங்கள் (எ.கா: *“நாளை முதல் 3 நாட்கள்”*)!")
+        return "\n".join(lines)
+
+    if lang == "tanglish":
+        if is_price_q:
+            lines.append(f"💰 **{item['name']}** rent rate **{rate}**.")
+            lines.append(f"• **Rating:** {item['rating']} ★")
+            lines.append(f"• **Stock:** {avail} unit(s) hub-la available-ah irukku")
+            lines.append(f"• **Key Specs:** {specs_str}")
+        elif is_specs_q:
+            lines.append(f"⚙️ **{item['name']} specs idho:**")
+            for k, v in item.get("specs", {}).items():
+                lines.append(f"• **{k}:** {v}")
+            lines.append(f"• **Rate:** {rate} · **Rating:** {item['rating']} ★")
+            lines.append(f"• **Best For:** {tags_str}")
+        elif is_avail_q:
+            lines.append(f"📦 Aama! **{item['name']}** ippo **available-ah irukku** ({avail} unit stock).")
+            lines.append(f"• **Rate:** {rate} · **Rating:** {item['rating']} ★")
+            lines.append(f"• **Specs:** {specs_str}")
+        else:
+            lines.append(f"🌟 **{item['name']}** ({item['brand']}):")
+            lines.append(f"• **Rate:** {rate} · **Rating:** {item['rating']} ★")
+            lines.append(f"• **Specs:** {specs_str}")
+            lines.append(f"• **Ideal For:** {tags_str}")
+        lines.append(f"\n👉 Indha **{item['name']}**-ah book pannanuma? Start date & days sollunga (e.g. *“Tomorrow for 3 days”*)!")
+        return "\n".join(lines)
+
     if is_price_q:
         lines.append(f"💰 The **{item['name']}** rents for **{rate}**.")
         lines.append(f"• **Rating:** {item['rating']} ★")
@@ -338,4 +408,140 @@ def answer_item_inquiry(item, text):
 
     lines.append(f"\n👉 Would you like to **book the {item['name']}**? Just tell me your dates (e.g. *“tomorrow for 3 days”*) or click below!")
     return "\n".join(lines)
+
+
+_STOPWORDS = {
+    "the", "and", "for", "with", "that", "this", "what", "how", "why", "when", "where", "which",
+    "who", "can", "could", "would", "should", "will", "have", "has", "had", "are", "was", "were",
+    "you", "your", "me", "my", "our", "tell", "about", "give", "show", "list", "find", "need",
+    "want", "rent", "book", "get", "price", "rate", "cost", "evlo", "evalo", "enna", "epdi",
+    "iruka", "irukka", "venum", "sollu", "sollunga", "kudunga", "kedaikuma", "please", "any",
+    "all", "available", "from", "days", "day", "week", "today", "tomorrow", "best", "good",
+    "cheap", "under", "below", "offer", "offers", "discount", "details", "info", "specs",
+    "question", "random", "test", "hello", "help", "something", "anything", "thing"
+}
+
+
+def search_catalog_fuzzy(text, catalog, limit=3):
+    """Search across all item names, brands, categories, tags, and spec values."""
+    words = [w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) >= 3 and w not in _STOPWORDS]
+    if not words:
+        return []
+    scored = []
+    for it in catalog.items:
+        blob = " ".join([
+            it.get("name", ""),
+            it.get("brand", ""),
+            it.get("category", ""),
+            " ".join(it.get("tags", [])),
+            " ".join(str(v) for v in (it.get("specs") or {}).values()),
+        ]).lower()
+        hits = sum(1 for w in words if re.search(rf"(?<![a-z0-9]){re.escape(w)}(?![a-z0-9])", blob))
+        if hits > 0:
+            scored.append((hits, it.get("rating", 0), -it.get("price_per_day", 0), it))
+    scored.sort(reverse=True)
+    return [it for _, _, _, it in scored[:limit]]
+
+
+def answer_general_query(text, catalog, lang="en"):
+    """Always provide a smart, helpful, conversational fallback reply in the user's language."""
+    low = text.lower().strip()
+    total_items = len(catalog.items)
+    min_price = min((i["price_per_day"] for i in catalog.items), default=250)
+    max_price = max((i["price_per_day"] for i in catalog.items), default=4500)
+
+    # Weather / time / date questions
+    if re.search(r"\b(weather|rain|temperature|forecast|climate|mazhai)\b", low):
+        if lang == "ta":
+            return "🌤️ என்னால் நேரடி வானிலை தகவல்களைப் பார்க்க முடியாது, ஆனால் **இன்றைய தேதி** மற்றும் உங்களுக்கான **சாதன வாடகை** விவரங்களை உடனே சொல்ல முடியும்! (எ.கா: *“லேப்டாப் வேண்டும்”* அல்லது *“ஆஃபர் இருக்கா?”*)"
+        if lang == "tanglish":
+            return "🌤️ Ennala live weather check panna mudiyadhu, aana **indha store-la irukura 62+ equipment**, pricing, availability & booking ellame instant-ah solliduven! Enna gear venum?"
+        return "🌤️ I don't have live weather data, but I can help you rent **62+ electronics & creator gear** starting at just ₹{:,}/day — ready for 2–4h doorstep delivery! What can I help you find?".format(min_price)
+
+    if re.search(r"\b(today(?:'s)?\s+date|what\s+(?:is\s+)?the\s+date|what\s+time|current\s+time|iniku\s+date)\b", low):
+        from datetime import datetime
+        now = datetime.now()
+        dt_str = now.strftime("%A, %B %d, %Y · %I:%M %p")
+        if lang == "ta":
+            return f"📅 இப்போதைய தேதி & நேரம்: **{dt_str}**.\nஉங்களுக்கு இன்று எந்த சாதனம் வாடகைக்கு வேண்டும்?"
+        if lang == "tanglish":
+            return f"📅 Ippo date & time: **{dt_str}**.\nIniku ungalukku enna equipment rent-ku venum?"
+        return f"📅 It's currently **{dt_str}**.\nWould you like to check equipment availability for today or tomorrow?"
+
+    # Simple arithmetic helper (e.g. "500 * 3" or "1500 + 2000")
+    math_m = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*([+\-*/x×])\s*(\d+(?:\.\d+)?)\s*\??\s*", low)
+    if math_m:
+        a, op, b = float(math_m.group(1)), math_m.group(2), float(math_m.group(3))
+        if op in ("+",):
+            ans = a + b
+        elif op in ("-",):
+            ans = a - b
+        elif op in ("*", "x", "×"):
+            ans = a * b
+        elif op == "/" and b != 0:
+            ans = a / b
+        else:
+            ans = None
+        if ans is not None:
+            ans_str = f"{int(ans):,}" if ans == int(ans) else f"{ans:,.2f}"
+            return f"🧮 **{a:g} {op} {b:g} = {ans_str}**\n\nWant me to calculate a rental estimate for any equipment?"
+
+    # Questions about pricing range / catalog overview
+    if re.search(r"\b(price\s*range|starting\s*price|cheapest|lowest|budget|how\s+many\s+items|catalog|menu|options)\b", low):
+        if lang == "ta":
+            return (
+                f"📊 **EquipAI கேட்டலாக் சுருக்கம் ({total_items} சாதனங்கள்):**\n\n"
+                f"• **வாடகை விலை:** ₹{min_price:,}/நாள் முதல் ₹{max_price:,}/நாள் வரை\n"
+                "• **பிரிவுகள்:** லேப்டாப்கள், கேமராக்கள் & ட்ரோன்கள், கேமிங் கன்சோல்கள், ஸ்மார்ட்போன்கள், ஹெட்போன்கள், புரொஜக்டர்கள், ஆடியோ/மைக்குகள்\n"
+                "• **சலுகைகள்:** 10% முதல் 25% வரை உடனடி தள்ளுபடி (கூப்பன்கள்: `FIRSTRENT`, `WEEKEND20`, `LONGSTAY25`)\n\n"
+                "👉 எந்த பிரிவை பார்க்க விரும்புகிறீர்கள்?"
+            )
+        if lang == "tanglish":
+            return (
+                f"📊 **EquipAI Catalog Overview ({total_items} items):**\n\n"
+                f"• **Price range:** ₹{min_price:,}/day la irundhu ₹{max_price:,}/day varai\n"
+                "• **Categories:** Laptops, Cameras & Drones, Gaming/VR, Smartphones/iPads, Headphones, Projectors, Audio/Mics\n"
+                "• **Offers:** 10%–25% OFF coupons (`FIRSTRENT`, `WEEKEND20`, `LONGSTAY25`)\n\n"
+                "👉 Edha pathi therinjukanum? Solunga!"
+            )
+        return (
+            f"📊 **EquipAI Catalog Overview ({total_items} items):**\n\n"
+            f"• **Daily Rates:** Starting from **₹{min_price:,}/day** up to **₹{max_price:,}/day**\n"
+            "• **Categories:** Laptops, Cameras & Drones, Gaming/VR, Smartphones/iPads, Headphones, 4K Projectors, Studio Audio/Mics\n"
+            "• **Offers:** Save 10%–25% with `FIRSTRENT`, `WEEKEND20`, or `LONGSTAY25`\n\n"
+            "👉 Pick a category or tell me your budget & use case!"
+        )
+
+    # Helpful universal response acknowledging the question in user's exact language
+    if lang == "ta":
+        return (
+            f"🤖 உங்கள் கேள்வியை (**“{text[:80]}”**) நான் பார்த்தேன்!\n\n"
+            f"நான் **EquipAI வாடகை உதவியாளர்** — என்னால் **{total_items} சாதனங்கள்** (லேப்டாப்கள், கேமராக்கள், ட்ரோன்கள், கேமிங், ஆடியோ, புரொஜக்டர்கள், மொபைல்கள்) பற்றி பதில் சொல்லவும், விலை ஒப்பிடவும், உடனே புக் செய்யவும் முடியும்.\n\n"
+            "நீங்கள் கேட்கலாம்:\n"
+            "• *“எல்லா லேப்டாப் லிஸ்ட்டும் காட்டு”*\n"
+            "• *“MacBook Air M2 விலை என்ன?”*\n"
+            "• *“ஆஃபர் இருக்கா?”* / *“டெபாசிட் எவ்வளவு?”*\n"
+            "• *“3 நாட்களுக்கு கேமரா வேண்டும்”*\n\n"
+            "💡 *(AI ஜெனரல் பதில்களுக்கு மேல் உள்ள **Hybrid NLP / Gemini AI** பட்டனை கிளிக் செய்து இலவச Gemini API Key சேர்க்கலாம்.)*"
+        )
+    if lang == "tanglish":
+        return (
+            f"🤖 Neenga kettadha (**“{text[:80]}”**) purinjukitten!\n\n"
+            f"Naan **EquipAI Rental Assistant** — namma catalog-la irukura **{total_items} gear** (Laptops, Cameras, Drones, Gaming/VR, Phones, Projectors, Audio/Mics) pathi **enna kettalum** reply pannuven!\n\n"
+            "Example questions try pannunga:\n"
+            "• *“ellam laptop list sollu”* / *“drone rate evlo?”*\n"
+            "• *“offer irukka?”* / *“security deposit evlo?”*\n"
+            "• *“booking cancel panna refund varuma?”*\n"
+            "• *“coding-ku 3 days laptop venum”*\n\n"
+            "💡 *(Full general AI chat-ku mela irukura **Hybrid NLP** pill-ah click panni free **Gemini API key** add pannalam.)*"
+        )
+    return (
+        f"🤖 I received your message (**“{text[:80]}”**)!\n\n"
+        f"I'm **EquipAI Assistant** — I can search **{total_items} rental items** (₹{min_price:,}–₹{max_price:,}/day), compare specs, share promo codes, answer policy questions, track/cancel bookings, and complete bookings in English, Tamil, or Tanglish.\n\n"
+        "Try asking:\n"
+        "• *“Show all laptops”* or *“Best camera for vlogging”*\n"
+        "• *“MacBook Air M2 rate?”* or *“DJI drone specs”*\n"
+        "• *“Active offers?”*, *“Security deposit?”*, *“Delivery timings?”*\n\n"
+        "💡 *(Want open-ended AI answers on any topic? Click the **Hybrid NLP** button in the top bar to add a free Google Gemini API key.)*"
+    )
 

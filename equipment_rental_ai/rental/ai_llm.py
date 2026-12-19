@@ -73,7 +73,7 @@ def call_gemini_llm(user_message, catalog_items, session_history=None, api_key=N
 
     # Build concise catalogue summary for grounding
     cat_summary = []
-    for it in catalog_items[:30]:
+    for it in catalog_items:
         cat_summary.append(f"- {it['name']} ({it['brand']}, {it['category']}): ₹{it['price_per_day']}/day, {it.get('stock', 1)} in stock. Specs: {it.get('specs', {})}")
     cat_text = "\n".join(cat_summary)
 

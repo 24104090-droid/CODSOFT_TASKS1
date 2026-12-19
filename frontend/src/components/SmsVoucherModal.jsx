@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { MessageSquare, Send, Check, Copy, X, Phone, CheckCircle2, Share2 } from 'lucide-react';
 import { formatINR } from '../api';
 
@@ -6,6 +6,10 @@ export default function SmsVoucherModal({ isOpen, onClose, booking }) {
   const [phoneNumber, setPhoneNumber] = useState(booking?.phone || '');
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setPhoneNumber(booking?.phone || '');
+  }, [booking?.id, booking?.phone]);
 
   if (!isOpen || !booking) return null;
 

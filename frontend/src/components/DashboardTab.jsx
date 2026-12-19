@@ -288,7 +288,7 @@ export default function DashboardTab({
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="dash-order-id">{b.id}</span>
                           {getStatusBadge(b.status)}
-                          <span className="text-xs text-muted">• Booked on {b.created_at?.split(' ')[0] || 'Today'}</span>
+                          <span className="text-xs text-muted">• Booked on {b.created_at?.split('T')[0]?.split(' ')[0] || 'Today'}</span>
                         </div>
 
                         <h4 className="dash-order-title">{b.item_name || `Equipment #${b.item_id}`}</h4>
@@ -296,7 +296,7 @@ export default function DashboardTab({
                         <div className="dash-order-meta">
                           <span className="meta-item">
                             <Calendar size={13} className="text-indigo-400" />
-                            <span>{b.start} → {b.end} ({b.days || 1} Days)</span>
+                            <span>{b.start_date || b.start} → {b.end_date || b.end} ({b.days || 1} Days)</span>
                           </span>
                           <span className="meta-item">
                             <DollarSign size={13} className="text-emerald-400" />
@@ -388,7 +388,7 @@ export default function DashboardTab({
                           </button>
                         </td>
                         <td className="font-semibold text-white">{b.item_name || b.item_id}</td>
-                        <td className="text-xs text-muted">{b.start} to {b.end}</td>
+                        <td className="text-xs text-muted">{b.start_date || b.start} to {b.end_date || b.end}</td>
                         <td className="font-bold text-emerald-400">{formatINR(b.total)}</td>
                         <td>{getStatusBadge(b.status)}</td>
                         <td>
@@ -522,19 +522,17 @@ export default function DashboardTab({
       </div>
 
       {/* Refund Modal for Cancelling & Processing 100% Refund */}
-      {refundBooking && (
-        <RefundModal
-          booking={refundBooking}
-          onClose={() => setRefundBooking(null)}
-          onRefundComplete={(updatedBooking) => {
-            setRefundBooking(null);
-            setActionMsg(`Booking ${updatedBooking.id} cancelled. 100% refund initiated!`);
-            setTimeout(() => setActionMsg(''), 4000);
-            fetchBookings();
-            window.dispatchEvent(new CustomEvent('equipai_booking_updated'));
-          }}
-        />
-      )}
+      <RefundModal
+        isOpen={Boolean(refundBooking)}
+        booking={refundBooking}
+        onClose={() => setRefundBooking(null)}
+        onRefundSuccess={(updatedBooking) => {
+          setActionMsg(`Booking ${updatedBooking.id} cancelled. 100% refund initiated!`);
+          setTimeout(() => setActionMsg(''), 4000);
+          fetchBookings();
+          window.dispatchEvent(new CustomEvent('equipai_booking_updated'));
+        }}
+      />
     </div>
   );
 }
