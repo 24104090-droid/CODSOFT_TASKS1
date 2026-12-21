@@ -54,6 +54,8 @@ export default function ChatTab({
   const [refundModalBooking, setRefundModalBooking] = useState(null);
   const [expiryAlerts, setExpiryAlerts] = useState([]);
   const [extendingId, setExtendingId] = useState(null);
+  const [alertsExpanded, setAlertsExpanded] = useState(false);
+  const [alertsDismissed, setAlertsDismissed] = useState(false);
 
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
@@ -136,6 +138,8 @@ export default function ChatTab({
   };
 
   useEffect(() => {
+    setAlertsDismissed(false);
+    setAlertsExpanded(false);
     loadBookingsHistory();
   }, [currentUser]);
 
@@ -391,52 +395,125 @@ export default function ChatTab({
           </div>
         </div>
 
-        {/* Equipment Rental Duration Expiry Alert Banner */}
-        {expiryAlerts && expiryAlerts.length > 0 && (
+        {/* Equipment Rental Duration Expiry Alert Banner (compact & collapsible) */}
+        {!alertsDismissed && expiryAlerts && expiryAlerts.length > 0 && (
           <div className="chat-expiry-alerts-wrapper">
-            {expiryAlerts.map((alt) => (
-              <div key={alt.id} className="chat-expiry-alert-item animate-fade-in">
-                <div className="chat-expiry-alert-left">
-                  <span className="chat-expiry-pulse-dot" />
-                  <AlertTriangle size={18} className="text-amber-400 flex-shrink-0" />
-                  <div className="chat-expiry-text">
-                    <div className="chat-expiry-title">
-                      <strong>Rental Duration Ending Soon:</strong> {alt.item_name} ({alt.id})
-                    </div>
-                    <div className="chat-expiry-sub">
-                      Scheduled End Date: <strong>{alt.end_date}</strong> •{' '}
-                      {alt.is_overdue
-                        ? '⚠️ Overdue'
-                        : alt.is_today
-                        ? '🔥 Ends Today'
-                        : alt.is_tomorrow
-                        ? '⏰ Ends Tomorrow'
-                        : `${alt.days_remaining} Days Remaining`}
-                    </div>
+            <div className="chat-expiry-summary-row">
+              <div className="chat-expiry-alert-left">
+                <span className="chat-expiry-pulse-dot" />
+                <AlertTriangle size={16} className="text-amber-400 flex-shrink-0" />
+                <div className="chat-expiry-text">
+                  <div className="chat-expiry-title">
+                    {expiryAlerts.length === 1 ? (
+                      <>
+                        <strong>Rental Ending Soon:</strong> {expiryAlerts[0].item_name} ({expiryAlerts[0].id})
+                      </>
+                    ) : (
+                      <>
+                        <strong>{expiryAlerts.length} Rental Alerts</strong> — {expiryAlerts[0].item_name} &amp; {expiryAlerts.length - 1} more
+                      </>
+                    )}
+                  </div>
+                  <div className="chat-expiry-sub">
+                    Scheduled End Date: <strong>{expiryAlerts[0].end_date}</strong> •{' '}
+                    {expiryAlerts[0].is_overdue
+                      ? '⚠️ Overdue'
+                      : expiryAlerts[0].is_today
+                      ? '🔥 Ends Today'
+                      : expiryAlerts[0].is_tomorrow
+                      ? '⏰ Ends Tomorrow'
+                      : `${expiryAlerts[0].days_remaining} Days Remaining`}
                   </div>
                 </div>
+              </div>
 
-                <div className="chat-expiry-actions">
+              <div className="chat-expiry-actions">
+                {expiryAlerts.length === 1 ? (
+                  <>
+                    <button
+                      type="button"
+                      disabled={extendingId === expiryAlerts[0].id}
+                      onClick={() => handleExtendBooking(expiryAlerts[0].id, 3)}
+                      className="btn btn-sm btn-primary chat-expiry-btn"
+                    >
+                      <Clock size={13} />
+                      <span>{extendingId === expiryAlerts[0].id ? 'Extending...' : 'Extend (+3d)'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSend(`Schedule pickup return for booking ${expiryAlerts[0].id}`)}
+                      className="btn btn-sm btn-secondary chat-expiry-btn"
+                    >
+                      <Truck size={13} />
+                      <span>Pickup</span>
+                    </button>
+                  </>
+                ) : (
                   <button
                     type="button"
-                    disabled={extendingId === alt.id}
-                    onClick={() => handleExtendBooking(alt.id, 3)}
-                    className="btn btn-sm btn-primary chat-expiry-btn"
-                  >
-                    <Clock size={13} />
-                    <span>{extendingId === alt.id ? 'Extending...' : 'Extend (+3 Days)'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSend(`Schedule pickup return for booking ${alt.id}`)}
+                    onClick={() => setAlertsExpanded((v) => !v)}
                     className="btn btn-sm btn-secondary chat-expiry-btn"
                   >
-                    <Truck size={13} />
-                    <span>Schedule Pickup</span>
+                    <span>{alertsExpanded ? 'Hide Alerts' : `View All (${expiryAlerts.length})`}</span>
                   </button>
-                </div>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setAlertsDismissed(true)}
+                  className="btn btn-sm btn-secondary chat-expiry-dismiss-btn"
+                  title="Dismiss rental alerts"
+                  aria-label="Dismiss rental alerts"
+                >
+                  <XCircle size={14} />
+                </button>
               </div>
-            ))}
+            </div>
+
+            {alertsExpanded && expiryAlerts.length > 1 && (
+              <div className="chat-expiry-alerts-list">
+                {expiryAlerts.map((alt) => (
+                  <div key={alt.id} className="chat-expiry-alert-item animate-fade-in">
+                    <div className="chat-expiry-alert-left">
+                      <div className="chat-expiry-text">
+                        <div className="chat-expiry-title">
+                          <strong>{alt.item_name}</strong> ({alt.id})
+                        </div>
+                        <div className="chat-expiry-sub">
+                          End: <strong>{alt.end_date}</strong> •{' '}
+                          {alt.is_overdue
+                            ? '⚠️ Overdue'
+                            : alt.is_today
+                            ? '🔥 Ends Today'
+                            : alt.is_tomorrow
+                            ? '⏰ Ends Tomorrow'
+                            : `${alt.days_remaining} Days Remaining`}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="chat-expiry-actions">
+                      <button
+                        type="button"
+                        disabled={extendingId === alt.id}
+                        onClick={() => handleExtendBooking(alt.id, 3)}
+                        className="btn btn-sm btn-primary chat-expiry-btn"
+                      >
+                        <Clock size={13} />
+                        <span>{extendingId === alt.id ? 'Extending...' : 'Extend (+3d)'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleSend(`Schedule pickup return for booking ${alt.id}`)}
+                        className="btn btn-sm btn-secondary chat-expiry-btn"
+                      >
+                        <Truck size={13} />
+                        <span>Pickup</span>
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
 

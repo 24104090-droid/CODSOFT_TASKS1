@@ -211,14 +211,15 @@ class BookingDB:
             updated = c.execute("SELECT * FROM bookings WHERE id=?", (bid.upper(),)).fetchone()
             return dict(updated), None
 
-    def get_ending_soon_bookings(self, email=None, days_threshold=2):
-        """Find active bookings expiring within days_threshold."""
+    def get_ending_soon_bookings(self, email=None, days_threshold=2, overdue_window=3):
+        """Find the signed-in user's active bookings expiring soon (or recently overdue)."""
+        if not email or not email.strip():
+            return []
         with self._conn() as c:
-            if email:
-                rows = c.execute("SELECT * FROM bookings WHERE lower(email)=lower(?) AND status='confirmed'",
-                                 (email.strip(),)).fetchall()
-            else:
-                rows = c.execute("SELECT * FROM bookings WHERE status='confirmed'").fetchall()
+            rows = c.execute(
+                "SELECT * FROM bookings WHERE lower(email)=lower(?) AND status='confirmed' ORDER BY end_date ASC",
+                (email.strip(),)
+            ).fetchall()
             from datetime import date
             today = date.today()
             alerts = []
@@ -227,7 +228,7 @@ class BookingDB:
                 try:
                     end = date.fromisoformat(b["end_date"])
                     diff = (end - today).days
-                    if diff <= days_threshold:
+                    if -overdue_window <= diff <= days_threshold:
                         alerts.append({
                             **b,
                             "days_remaining": diff,
